@@ -1,8 +1,8 @@
 # Tiny town rumors
 
-A daily word puzzle in the style of a cryptic crossword clue. Every rumor hides one word: half the sentence means it, the other half spells it. Each resident has their own kind of wordplay.
+A daily word puzzle. A shopkeeper has a secret rule about words. Offer any word, get a yes or a no, and work out the rule.
 
-Add puzzles to the `TALES` list in `index.html`.
+Add rules to the `TALES` list in `index.html`. `words.txt` is the dictionary (see `words-LICENSE.txt`).
 
 There is also a longer mode, Own the town. Start with 50 coins, whisper rumors to eight residents, trade on the price moves, and buy the whole town in 10 days.
 
