@@ -1,6 +1,6 @@
 # Tiny town rumors
 
-A daily guessing game. The town is gossiping about something famous and getting it wrong. Guess what it really is in five rumors.
+A daily word puzzle in the style of a cryptic crossword clue. Every rumor hides one word: half the sentence means it, the other half spells it. Each resident has their own kind of wordplay.
 
 Add puzzles to the `TALES` list in `index.html`.
 
