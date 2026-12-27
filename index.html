@@ -153,7 +153,7 @@ h1{font-size:clamp(32px,5vw,44px);margin-right:auto}
 <ul id="dhints" aria-label="Hints"></ul><button id="dhint"></button></div></dialog>
 <dialog id="dhelp" aria-labelledby="dhh"><h2 id="dhh" tabindex="-1" autofocus style="outline:0">How to play</h2><p>Every rumor hides one word. Half of the sentence <b>means</b> that word. The other half <b>spells</b> it.</p>
 <p style="border:2px solid var(--line);border-radius:4px;padding:12px 14px"><b>Fitz: "Pots turned over, so quit" (4)</b><br>"Quit" is the meaning. "Pots" turned over, or read backwards, spells <b>STOP</b>.</p>
-<p>Ignore what the sentence seems to say. Everyone in town has their own trick:</p><ul id="dtricks" style="margin:0;padding-left:20px;line-height:1.5"></ul><p>Hints are free, but the fewer you use, the better.</p><button id="dplay">Got it</button><button id="dtale">Watch the story</button><button id="dlong">Rules for Own the town</button></dialog>
+<p>Ignore what the sentence seems to say. Everyone in town has their own trick, and it never changes. Learn who does what:</p><ul id="dtricks" style="margin:0;padding-left:20px;line-height:1.5"></ul><p>Hints are free, but the fewer you use, the better.</p><button id="dplay">Got it</button><button id="dtale">Watch the story</button><button id="dlong">Rules for Own the town</button></dialog>
 <style>
 #story{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#2b1740;color:#fff4d6;overflow:hidden}
 #sv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
@@ -308,39 +308,39 @@ TALES=[
 [2,3,"TROUT","Fish in bistro utensils","Fish","Look inside \"bistro utensils\". Ignore the space.","It's hiding in bisTRO UTensils.","hid:bistro utensils"],
 [0,2,"PASTRY","Party's ruined? Have something flaky from the bakery","something flaky from the bakery","\"Ruined\" is Pru's signal. Shuffle PARTYS.","PARTYS, ruined, turns into PASTRY.","ana:partys"],
 [4,6,"COIN","Trick hiding one piece of change","piece of change","Find a three-letter word for a trick, then hide \"one\" in it, written as a Roman numeral.","A trick is a CON. Hide I (one) in it: CO-I-N.","con:con,i"],
-[5,5,"EDAM","Cheese made the wrong way round","Cheese","Read \"made\" the wrong way round.","MADE backwards is EDAM.","rev:made"],
+[5,5,"EDAM","Created backwards, it comes in red wax","it comes in red wax","Find a four-letter word for \"created\", then read it backwards.","Created is MADE. Backwards, it's EDAM.","rev*:made"],
 [1,7,"SUNDIAL","Star to phone for an old-fashioned clock","an old-fashioned clock","Which star is closest? Then, what do you do to phone someone?","Our star is the SUN. To phone is to DIAL. SUN + DIAL.","cha:sun,dial"],
 [3,1,"CAP","Hero's cloak loses its tail, becoming a hat","a hat","What does a superhero wear on their back? Take off the last letter.","A hero's cloak is a CAPE. Without its tail, it's a CAP.","del:cape"],
 [4,0,"DOUGH","Female deer is said to have money","money","Say the word for a female deer out loud.","A female deer is a DOE, which sounds like DOUGH.","hom:doe"],
 [2,4,"SCALE","Climb a bit of fish","a bit of fish","\"Climb\" is the other meaning. Think of a mountaineer, with a wall.","To SCALE is to climb, and a SCALE is a bit of fish.","dd:"],
 [0,2,"STALE","Tales retold are no longer fresh","no longer fresh","\"Retold\" is Pru's signal. Shuffle TALES.","TALES, retold, turns into STALE.","ana:tales"],
 [3,3,"BERET","Hat with number etched inside","Hat","Look inside \"number etched\". Ignore the space.","It's hiding in numBER ETched.","hid:number etched"],
-[2,5,"TUNA","A nut returned a fish","a fish","Read \"a nut\" in reverse.","A NUT returned, or reversed, is TUNA.","rev:anut"],
-[1,0,"TIME","Herb, we hear, is what clocks tell","what clocks tell","Say the name of a herb that goes with roast chicken.","The herb is THYME, which sounds like TIME.","hom:thyme"],
+[2,5,"TUNA","A nut flipped? It's in a can","It's in a can","Read \"a nut\" in reverse.","A NUT, flipped, is TUNA.","rev:anut"],
+[1,0,"TIME","Herb, we hear, that heals all wounds","heals all wounds","Say the name of a herb that goes with roast chicken.","The herb is THYME, which sounds like TIME.","hom:thyme"],
 [5,6,"MOUSE","Inspiration swallows a ring! It's after the cheese","It's after the cheese","An artist's inspiration is a MUSE. A ring looks like the letter O.","Put O (a ring) inside MUSE (inspiration): M-O-USE.","con:muse,o"],
 [4,4,"SAFE","Strongbox that isn't in danger","Strongbox","\"Isn't in danger\" is the other meaning.","A SAFE is a strongbox, and SAFE means not in danger.","dd:"],
 [0,1,"ROLL","Headless monster is something you'd butter","something you'd butter","Think of the monster under the bridge, then take off its first letter.","A TROLL without its head is a ROLL.","del:troll"],
 [3,7,"HELMET","Steering wheel hits alien, so wear this on your head","wear this on your head","A ship's steering wheel, then the alien who wanted to phone home.","The HELM steers a ship. Add ET, the alien. HELM + ET.","cha:helm,et"],
-[2,2,"OCEAN","Canoe capsized in the sea","the sea","\"Capsized\" is Pru's signal. Shuffle CANOE.","CANOE, capsized, turns into OCEAN.","ana:canoe"],
+[2,2,"OCEAN","Canoe capsized in the deep","the deep","\"Capsized\" is Pru's signal. Shuffle CANOE.","CANOE, capsized, turns into OCEAN.","ana:canoe"],
 [1,3,"TICK","Clock noise that attic kept inside","Clock noise","Look inside \"attic kept\". Ignore the space.","It's hiding in atTIC Kept.","hid:attic kept"],
-[4,5,"LOOT","Tool returned with stolen money","stolen money","Read \"tool\" in reverse.","TOOL returned, or reversed, is LOOT.","rev:tool"],
+[4,5,"LOOT","Hammer, perhaps, returned with stolen money","stolen money","A hammer is one kind of what? Read that in reverse.","A hammer is a TOOL. Returned, or reversed, it's LOOT.","rev*:tool"],
 [0,0,"FLOUR","What bakers need is a rose, by the sound of it","What bakers need","A rose is one kind of what? Say it out loud.","A rose is a FLOWER, which sounds like FLOUR.","hom:flower"],
 [2,6,"PRAWN","Chess piece eats right bit of seafood","bit of seafood","The smallest chess piece, with \"right\" shortened to one letter inside it.","A PAWN eats R (right): P-R-AWN.","con:pawn,r"],
 [3,4,"BOWLER","Hat worn by someone in an alley","Hat","Who else would you find in an alley, wearing rented shoes?","A BOWLER is a hat, and a BOWLER plays in a bowling alley.","dd:"],
-[5,3,"BRIE","Cheese, in brief","Cheese","Look inside \"brief\".","It's hiding in BRIEf.","hid:brief"],
-[1,1,"LATE","Plate missing the first piece? That's behind schedule","behind schedule","Take the first letter off \"plate\".","PLATE without its first piece is LATE.","del:plate"],
+[5,3,"BRIE","Something soft and French, in brief","Something soft and French","Look inside \"brief\".","It's hiding in BRIEf.","hid:brief"],
+[1,1,"LATE","Dish missing the top, after hours","after hours","Find a five-letter dish you eat off, then take away its first letter.","A dish is a PLATE. Without its top, it's LATE.","del:plate"],
 [0,7,"SCONE","Small ice cream holder that goes with tea","goes with tea","Shorten \"small\" to one letter, then add what holds the ice cream.","S (small) + CONE (ice cream holder).","cha:s,cone"],
 [4,2,"CREDIT","Direct, after a shake-up, offers money to borrow","money to borrow","\"Shake-up\" is Pru's signal. Shuffle DIRECT.","DIRECT, after a shake-up, turns into CREDIT.","ana:direct"],
 [2,0,"SOLE","Spirit, they say, is a flatfish","a flatfish","Another word for your spirit. Say it out loud.","Your spirit is your SOUL, which sounds like SOLE.","hom:soul"],
-[0,5,"BUNS","Snub returned with rolls","rolls","Read \"snub\" in reverse.","SNUB returned, or reversed, is BUNS.","rev:snub"],
+[0,5,"BUNS","Cold shoulder returned with rolls","rolls","To give someone the cold shoulder is to do what to them? Read it in reverse.","A cold shoulder is a SNUB. Returned, or reversed, it's BUNS.","rev*:snub"],
 [5,7,"STILTON","Circus pole working for blue cheese","blue cheese","What does a very tall circus performer walk on? Then another word for working, as in not off.","A STILT is a circus pole. ON means working. STILT + ON.","cha:stilt,on"],
 [1,2,"TIMER","Remit broken kitchen clock","kitchen clock","\"Broken\" is Pru's signal. Shuffle REMIT.","REMIT, broken, turns into TIMER.","ana:remit"],
-[2,1,"EEL","Reel loses its head over a slippery fish","a slippery fish","Take the first letter off \"reel\".","REEL without its head is EEL.","del:reel"],
+[2,1,"EEL","Stagger, losing your head over something slippery","something slippery","Find a four-letter word for \"stagger\", then take away its first letter.","To stagger is to REEL. Without its head, it's EEL.","del:reel"],
 [4,2,"SILVER","Livers fried in precious metal","precious metal","\"Fried\" is Pru's signal. Shuffle LIVERS.","LIVERS, fried, turns into SILVER.","ana:livers"],
 [0,3,"BAGEL","Bag elsewhere hides something with a hole in it","something with a hole in it","Look inside \"bag elsewhere\". Ignore the space.","It's hiding in BAG ELsewhere.","hid:bag elsewhere"],
 [1,4,"HANDS","Workers seen on a clock","seen on a clock","\"Workers\" is the other meaning, as in farm or factory.","HANDS are workers, and a clock has HANDS.","dd:"],
-[2,0,"WHALE","Cry out loud for a huge sea creature","a huge sea creature","Another word for a long, loud cry. Say it out loud.","To cry is to WAIL, which sounds like WHALE.","hom:wail"],
-[4,5,"REWARD","Drawer returned for a prize","a prize","Read \"drawer\" in reverse.","DRAWER returned, or reversed, is REWARD.","rev:drawer"],
+[2,0,"WHALE","Cry out loud for Jonah's ride","Jonah's ride","Another word for a long, loud cry. Say it out loud.","To cry is to WAIL, which sounds like WHALE.","hom:wail"],
+[4,5,"REWARD","Part of a chest returned for a prize","a prize","It's a chest of what? Read one of them in reverse.","Part of a chest is a DRAWER. Returned, or reversed, it's REWARD.","rev*:drawer"],
 [0,4,"TART","Sour dessert","dessert","\"Sour\" is the other meaning.","TART means sour, and a TART is a dessert.","dd:"],
 [2,7,"CARP","Vehicle with parking for fish","fish","An everyday vehicle, then the one letter you see on a parking sign.","CAR (vehicle) + P (parking).","cha:car,p"],
 [0,6,"PIE","Gym class swallows one dessert","dessert","Gym class, in two letters. Put \"one\" inside it, as a Roman numeral.","PE is gym class. Put I (one) inside it: P-I-E.","con:pe,i"],
@@ -554,7 +554,7 @@ let D=null,buf="";
 const ICON=["\u{1F956}","\u{1F570}\uFE0F","\u{1F41F}","\u{1F3A9}","\u{1F3E6}","\u{1F9C0}"];
 function dload(){let o;try{o=JSON.parse(localStorage.getItem("tinytownword"))}catch(e){}return o&&o.st?o:{n:0,h:0,fin:0,st:{p:0,w:0,s:0,z:0,lw:0}}}
 let DS=dload();
-const dsave=()=>{try{localStorage.setItem("tinytownword",JSON.stringify(DS))}catch(e){}},over=()=>!!DS.fin,shown=()=>D.ord.slice(0,Math.max(0,DS.h-2));
+const dsave=()=>{try{localStorage.setItem("tinytownword",JSON.stringify(DS))}catch(e){}},over=()=>!!DS.fin,shown=()=>D.ord.slice(0,Math.max(0,DS.h-3));
 function today(){const n=dayNo();if(!D||D.n!=n)D=puzzle(n);if(DS.n!=n){DS.n=n;DS.h=0;DS.fin=0;buf=""}}
 function dailyLabel(){DS=dload();today();return over()?"See today's answer":DS.h?"Back to today's rumor":"Hear today's rumor"}
 function openDaily(){today();buf="";$("dmsg").textContent="";$("dres").replaceChildren();$("daily").showModal();$("daily").scrollTop=0;dui();let k;try{k=localStorage.getItem("tinytownwordseen");localStorage.setItem("tinytownwordseen","1")}catch(e){}
@@ -563,11 +563,11 @@ $("dtricks").innerHTML=FOLK.map((f,i)=>`<li><b>${f[0]}</b> ${TRICK[i]}</li>`).jo
 const word=()=>{const R0=shown();let k=0;return [...D.a].map((x,i)=>R0.includes(i)?x:buf[k++]||"")};
 function dui(){
  const fin=over(),nm=FOLK[D.p][0],R0=shown();$("dt").textContent="Tiny Town #"+D.n;$("djob").textContent=`Overheard at ${SH[D.t].s}`;
- const fx2=$("dface").getContext("2d");fx2.clearRect(0,0,24,36);man(fx2,D.p,12,32,1,0,0,0);$("dwho").innerHTML=`<b>${nm}</b> ${TRICK[D.p]}`;
+ const fx2=$("dface").getContext("2d");fx2.clearRect(0,0,24,36);man(fx2,D.p,12,32,1,0,0,0);$("dwho").innerHTML=fin?`<b>${nm}</b> ${TRICK[D.p]}`:`<b>${nm}</b> was overheard saying:`;
  const T=$("dtext"),m=document.createElement(DS.h||fin?"u":"span");m.textContent=D.c.slice(D.i,D.i+D.def.length);T.replaceChildren(D.c.slice(0,D.i),m,D.c.slice(D.i+D.def.length));const ln=document.createElement("small");ln.textContent=D.a.length+" letters";T.append(ln);
  const W0=fin?[...D.a]:word(),at=W0.indexOf("");$("dboxes").className=fin==1||DS.fin==1?"ok":"";$("dboxes").innerHTML=W0.map((x,i)=>`<span class="${R0.includes(i)?"rv":i==at?"at":""}">${x}</span>`).join("");$("din").maxLength=D.a.length-R0.length;$("din").disabled=fin;if($("din").value!=buf)$("din").value=buf;
- const H=[];if(DS.h>0)H.push(D.p==4?"The underlined half means the answer. So does the rest.":"The underlined half means the answer. The rest spells it.");if(DS.h>1)H.push(D.hint);$("dhints").replaceChildren(...(fin?[]:H).map(t=>{const l=document.createElement("li");l.textContent=t;return l}));
- $("dhint").hidden=fin;$("dhint").textContent=DS.h==0?"Hint: which half is the meaning?":DS.h==1?"Hint: how does the trick work?":D.a.length-R0.length==1?"Give me the last letter (and give up)":"Hint: give me a letter";result(fin)}
+ const H=[];if(DS.h>0)H.push(D.p==4?"The underlined half means the answer. So does the rest.":"The underlined half means the answer. The rest spells it.");if(DS.h>1)H.push(FOLK[D.p][0]+" "+TRICK[D.p]);if(DS.h>2)H.push(D.hint);$("dhints").replaceChildren(...(fin?[]:H).map(t=>{const l=document.createElement("li");l.textContent=t;return l}));
+ $("dhint").hidden=fin;$("dhint").textContent=DS.h==0?"Hint: which half is the meaning?":DS.h==1?`Hint: what is ${nm}'s trick?`:DS.h==2?"Hint: where do I start?":D.a.length-R0.length==1?"Give me the last letter (and give up)":"Hint: give me a letter";result(fin)}
 function finish(f){DS.fin=f;const st=DS.st;st.p++;if(f==1){st.w++;st.s=st.lw==D.n-1?st.s+1:1;st.lw=D.n;if(!DS.h)st.z++}else st.s=0;dsave();$("din").blur();dui();play(f==1?"won":"goat");$("daily").scrollTo({top:0,behavior:"smooth"})}
 function typed(){if(over())return;buf=$("din").value.toUpperCase().replace(/[^A-Z]/g,"").slice(0,D.a.length-shown().length);$("dmsg").textContent="";const w=word().join("");if(w.length==D.a.length){if(w==D.a){finish(1);return}dui();$("dboxes").classList.remove("no");void $("dboxes").offsetWidth;$("dboxes").classList.add("no");$("dmsg").textContent=`${w} isn't it.`;try{if(!muted&&ac)tone(170,0,.12,.05)}catch(e){}return}dui()}
 function hint(){if(over())return;wake();DS.h++;buf="";dsave();if(shown().length>=D.a.length){finish(2);return}$("dmsg").textContent="";dui();if(!muted&&ac)babble(D.p,4);if(matchMedia("(pointer:fine)").matches)$("din").focus()}
@@ -575,7 +575,7 @@ const hs2=()=>DS.h==1?"1 hint":DS.h?DS.h+" hints":"No hints";
 function shareText(){return `Tiny Town #${D.n} ${ICON[D.t]}\n"${D.c}" (${D.a.length})\n${DS.fin==1?(DS.h?"\u{1F4A1}".repeat(DS.h):"\u{1F442}")+" "+hs2():"\u{1F410} The goat took the blame"}\n${/^http/.test(location.origin)?location.origin:"https://playtinytown.vercel.app"}`}
 function result(fin){
  const R0=$("dres");R0.hidden=!fin;if(!fin||R0.children.length)return;$("dmsg").textContent="";
- const st=DS.st,mk=(t,x,id)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(id)e.id=id;return e},m=mk("div","The Tiny Times"),ok=DS.fin==1,rk=mk("p",ok?["No hints at all. Suspicious.","One hint. Barely counts.","Two hints. Respectable."][DS.h]||`${DS.h} hints, but you got there.`:"Nobody worked it out, so the goat took the blame.");m.className="mast";rk.className="rank";
+ const st=DS.st,mk=(t,x,id)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(id)e.id=id;return e},m=mk("div","The Tiny Times"),ok=DS.fin==1,rk=mk("p",ok?["No hints at all. Suspicious.","One hint. Barely counts.","Two hints. Respectable.","Three hints. The goat understands."][DS.h]||`${DS.h} hints, but you got there.`:"Nobody worked it out, so the goat took the blame.");m.className="mast";rk.className="rank";
  const box=mk("div",null,"dstats");box.innerHTML=[[st.p,"played"],[Math.round(st.p?st.w/st.p*100:0)+"%","solved"],[st.s,"streak"],[st.z,"with no hints"]].map(a=>`<span><b>${a[0]}</b>${a[1]}</span>`).join("");
  const b=mk("button","Share result","dshare");b.onclick=async()=>{const t=shareText();try{if(navigator.share&&matchMedia("(pointer:coarse)").matches){await navigator.share({text:t});return}await navigator.clipboard.writeText(t);b.textContent="Copied. Go tell someone."}catch(e){if(e.name=="AbortError")return;if(!$("dcopy")){const a=mk("textarea",t,"dcopy");a.readOnly=true;b.after(a);a.select()}}};
  R0.replaceChildren(m,mk("h3",`The word was ${D.a}`),mk("p",D.why),mk("p",`"${D.def[0].toUpperCase()+D.def.slice(1)}" is the meaning.`),rk,box,b,mk("p","","dnext"));tick()}
