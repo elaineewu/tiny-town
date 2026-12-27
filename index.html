@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Tiny town rumors</title>
-<meta name="description" content="One rumor a day. Four residents will spread it, in one exact order. Find them in six nights, before the goat takes the blame.">
+<meta name="description" content="A daily guessing game. The town is gossiping about something famous, and getting it very wrong. Guess what it really is in five rumors.">
 <meta property="og:title" content="Tiny town rumors">
-<meta property="og:description" content="A daily gossip puzzle. Find the four who spread today's rumor, or blame the goat.">
+<meta property="og:description" content="Two men went for a walk on the cheese. Guess what really happened.">
 <link rel="icon" href="icon.svg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Pixelify+Sans:wght@500;700&family=Old+Standard+TT:wght@400;700&family=UnifrakturCook:wght@700&display=swap">
@@ -109,8 +109,8 @@ h1{font-size:clamp(32px,5vw,44px);margin-right:auto}
 #hs{position:fixed;top:14px;right:14px;z-index:1;background:#2b1740;color:#fff4d6;border-color:#fff4d6}
 @media(max-width:560px){#home .row{display:grid;max-width:340px}#home .two{grid-template-columns:1fr 1fr}#home .two button{padding:6px 8px}}
 </style>
-<dialog id="intro" aria-labelledby="it"><canvas id="hv" aria-hidden="true"></canvas><div id="home"><h2 id="it">Tiny town rumors</h2><p>One rumor a day. Find the four who will spread it before the town finds you.</p>
-<div class="row"><button class="go" id="mDaily" autofocus>Play today's rumor</button></div><p id="mode">Or take your time:</p><div class="row two"><button id="mCont" hidden>Continue</button><button id="mStory">Own the town</button><button id="mFree">Free play</button><button id="mNew" hidden>New free play</button><button id="mHelp">How to play</button></div><p id="best"></p></div><button id="hs">Sound on</button></dialog>
+<dialog id="intro" aria-labelledby="it"><canvas id="hv" aria-hidden="true"></canvas><div id="home"><h2 id="it">Tiny town rumors</h2><p>The town is gossiping about something famous. Guess what it really is.</p>
+<div class="row"><button class="go" id="mDaily" autofocus>Hear today's rumor</button></div><p id="mode">Or take your time:</p><div class="row two"><button id="mCont" hidden>Continue</button><button id="mStory">Own the town</button><button id="mFree">Free play</button><button id="mNew" hidden>New free play</button><button id="mHelp">How to play</button></div><p id="best"></p></div><button id="hs">Sound on</button></dialog>
 <style>
 #guide{border:4px solid #2b1740;border-radius:6px;padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink)}#guide::backdrop{background:#1a0c2bb3}
 #guide[open]{display:flex;flex-direction:column}#gbody{overflow-y:auto;padding:clamp(18px,4vw,30px)}#guide h2{font-size:clamp(30px,7vw,42px)}#guide h3{font:700 21px/1.1 "Pixelify Sans",Figtree,sans-serif;margin:20px 0 4px}#guide ol,#guide ul{margin:4px 0;padding-left:22px}#guide li{margin-bottom:4px}
@@ -130,32 +130,27 @@ h1{font-size:clamp(32px,5vw,44px);margin-right:auto}
 </style>
 <style>
 #daily{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--bg);color:var(--ink);overflow:hidden auto}
-#dwrap{max-width:1080px;margin:auto;padding:10px max(12px,2vw) 32px}
-.dh{display:flex;align-items:center;gap:10px;margin-bottom:10px}.dh h2{flex:1;text-align:center;font-size:clamp(24px,5vw,36px)}
-#dcols{display:grid;gap:10px 24px}#dv{width:100%;height:200px;display:block;border:4px solid var(--line);border-radius:6px 6px 0 0;border-bottom:0}
-#djob{background:var(--ink);color:var(--bg);padding:10px 14px 12px;border-radius:0 0 6px 6px}#djob b{font:700 21px/1.15 "Pixelify Sans",Figtree,sans-serif;display:flex;justify-content:space-between;gap:12px}#djob b span:last-child{flex:none}#djob p{font-size:16px;margin-top:4px}
-#dgrid{display:grid;gap:5px}#dgrid div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
-.slot{height:42px;display:flex;align-items:center;justify-content:center;gap:5px;border:2px solid var(--line);border-radius:4px;background:var(--card);font-weight:800;font-size:15px;padding:0 4px;min-height:0}
-#dgrid .old .slot{border-color:transparent}#dgrid .wait .slot{opacity:.45}.slot.g,.key.g{background:#1f7a52!important;color:#fff!important}.slot.y,.key.y{background:#ffcf4a!important;color:#2b1740!important;border-color:#2b1740!important}.slot.x,.key.x{background:#6b5f78!important;color:#fff!important}
-.slot i{font-style:normal;font-size:14px}.pop{animation:pop .28s}@keyframes pop{50%{transform:scale(1.09)}}
-#dkeys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:12px}.key{padding:3px 2px;font-size:15px;line-height:1.1;display:flex;align-items:center;justify-content:center;gap:4px;min-height:54px}.key canvas{width:24px;height:36px;image-rendering:pixelated;flex:none}.key.x{opacity:.55}
-#dact{display:grid;grid-template-columns:1fr 2fr;gap:5px;margin-top:8px}#dact button{min-height:50px}#dgo,#dshare{background:var(--hot);color:light-dark(#fff,#2b1740)}#dmsg{min-height:24px;text-align:center;font-weight:600;font-size:15px;margin-top:6px}
-#dstory{list-style:none;margin:0;padding:0;background:var(--card);border:2px solid var(--line);border-radius:4px}#dstory li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;padding:8px 14px;border-bottom:1px solid light-dark(#2b174033,#fff0cc33)}#dstory li:last-child{border:0}#dstory b{color:var(--hot)}#dstory .un{opacity:.6}
-#dres{margin-top:14px;background:#f3f0e8;color:#1b1a18;padding:18px;box-shadow:6px 6px 0 #0004;font:17px/1.4 "Old Standard TT",Georgia,serif;text-align:center}#dres .mast{font:700 34px/1 UnifrakturCook,Georgia,serif;border-bottom:2px solid;padding-bottom:8px;margin-bottom:10px}#dres h3{font:700 clamp(25px,5vw,32px)/1.08 "Old Standard TT",Georgia,serif;margin:0 0 8px}
+#dwrap{max-width:680px;margin:auto;padding:10px max(12px,2vw) 32px}
+.dh{display:flex;align-items:center;gap:10px;margin-bottom:8px}.dh h2{flex:1;text-align:center;font-size:clamp(24px,5vw,36px)}
+#dv{width:100%;height:200px;display:block;border:4px solid var(--line);border-radius:6px 6px 0 0;border-bottom:0}
+#djob{background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:0 0 6px 6px;font-size:17px;font-weight:600;text-align:center;text-wrap:balance}
+#dlist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px}
+#dlist li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:4px;padding:8px 12px}
+#dlist canvas{width:36px;height:54px;image-rendering:pixelated}#dlist b{display:block;font-size:14px;line-height:1.2}#dlist q{quotes:none;display:block;font-size:17px;line-height:1.3;text-wrap:pretty}#dlist li.now q{font-size:20px;font-weight:600}
+#dlist li.past{padding-block:4px}#dlist li.past canvas{height:42px;width:28px;justify-self:center}#dlist s{font-size:14px;color:var(--hot);font-weight:600}#dlist .now{animation:pop .3s}@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}}
+#dform{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-top:10px}#dform[hidden]{display:none}#din{min-height:52px;border:2px solid var(--line);background:var(--card);border-radius:4px;padding:6px 14px;font-size:18px}#dgo{background:var(--hot);color:light-dark(#fff,#2b1740);min-width:92px}#dskip{grid-column:1/-1}
+#dmsg{min-height:22px;text-align:center;font-weight:600;font-size:15px;margin-top:6px}
+#dres{margin-bottom:12px;background:#f3f0e8;color:#1b1a18;padding:18px;box-shadow:6px 6px 0 #0004;font:18px/1.4 "Old Standard TT",Georgia,serif;text-align:center}#dres .mast{font:700 34px/1 UnifrakturCook,Georgia,serif;border-bottom:2px solid;padding-bottom:8px;margin-bottom:12px}#dres h3{font:700 clamp(28px,6vw,38px)/1.05 "Old Standard TT",Georgia,serif;margin:0 0 8px;text-wrap:balance}#dres .rank{font-weight:700;margin-top:8px}
 #dstats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;border-block:1px solid;margin:14px 0;padding:10px 0;font:14px/1.2 Figtree,sans-serif}#dstats b{display:block;font-size:26px;font-weight:800}
-.dist{display:grid;gap:3px;font:600 14px/1 Figtree,sans-serif;margin-bottom:14px}.dist div{display:grid;grid-template-columns:16px minmax(0,1fr);align-items:center;gap:6px;text-align:left}.dist i{font-style:normal;background:#1b1a18;color:#fff;padding:4px 6px;text-align:right;min-width:22px;width:var(--w)}.dist .me i{background:#1f7a52}
-#dshare{width:100%;font-family:Figtree,sans-serif;font-size:18px;min-height:52px;border-color:#1b1a18;background:#c51f36;color:#fff}#dnext{font-size:16px;margin-top:10px}#dcopy{width:100%;height:130px;margin-top:8px;font-size:16px}
-#dhelp{border:4px solid #2b1740;border-radius:6px;padding:clamp(18px,4vw,28px);width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink)}#dhelp::backdrop{background:#1a0c2bb3}#dhelp h2{font-size:32px;margin-bottom:8px}#dhelp p{margin:8px 0}#dhelp .ex{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px 12px;align-items:center;margin:14px 0}#dhelp .slot{border-color:transparent}#dhelp button{width:100%;margin-top:8px}#dplay{background:var(--hot);color:light-dark(#fff,#2b1740)}
-@media(max-width:560px){#dv{height:144px}.slot{height:36px}.key{min-height:46px}#dkeys{margin-top:8px}#dact button{min-height:46px}#djob{padding:8px 12px}#djob b{font-size:19px}#dwrap{padding-top:8px}.dh{margin-bottom:6px}}
-@media(min-width:860px){#dcols{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start}#dB{grid-column:2;grid-row:1/3}.slot{height:48px;font-size:16px}}
+#dshare{width:100%;font-family:Figtree,sans-serif;font-size:18px;min-height:52px;border-color:#1b1a18;background:#c51f36;color:#fff}#dnext{font-size:16px;margin-top:10px}#dcopy{width:100%;height:120px;margin-top:8px;font-size:16px}
+#dhelp{border:4px solid #2b1740;border-radius:6px;padding:clamp(18px,4vw,28px);width:min(460px,calc(100vw - 24px));background:var(--card);color:var(--ink)}#dhelp::backdrop{background:#1a0c2bb3}#dhelp h2{font-size:32px;margin-bottom:8px}#dhelp p{margin:10px 0;font-size:17px}#dhelp button{width:100%;margin-top:8px}#dplay{background:var(--hot);color:light-dark(#fff,#2b1740)}
+@media(max-width:560px){#dv{height:136px}#dwrap{padding-top:8px}#dlist li.now q{font-size:19px}#dlist q{font-size:16px}}
 </style>
-<dialog id="daily" aria-labelledby="dt"><div id="dwrap"><div class="dh"><button id="dback">Menu</button><h2 id="dt">Daily rumor</h2><button id="dq">Help</button></div>
-<div id="dcols"><section><canvas id="dv" aria-hidden="true"></canvas><div id="djob"><b><span id="dgoal"></span><span id="dprice"></span></b><p id="dclue"></p></div></section>
-<section id="dB"><div id="dgrid"></div><div id="dplayer"><div id="dkeys"></div><div id="dact"><button id="ddel">Undo</button><button id="dgo">Whisper it</button></div></div><p id="dmsg" aria-live="polite"></p><div id="dres" hidden></div></section>
-<section><h2 style="margin:4px 0 8px">How the story grows</h2><ol id="dstory"></ol></section></div></div></dialog>
-<dialog id="dhelp" aria-labelledby="dhh"><h2 id="dhh">The daily rumor</h2><p>Every day there is one new rumor, the same for everyone. Four of the eight residents will carry it, in one exact order.</p><p>Pick four people and whisper. You have six nights to get it right before the town gets suspicious.</p>
-<div class="ex"><span class="slot g">Dot <i>✓</i></span><span>Right person, right place. The story grows.</span><span class="slot y">Pru <i>↔</i></span><span>Part of the chain, but in another place.</span><span class="slot x">Otis <i>✕</i></span><span>Not involved today.</span></div>
-<p>There is one overheard clue each day. Both gossips, worriers and dreamers come in pairs: Mabel and Dot gossip, Pru and Inga worry, Walt and Bram dream.</p><button id="dplay">Got it</button><button id="dlong">Rules for Own the town</button></dialog>
+<dialog id="daily" aria-labelledby="dt"><div id="dwrap"><div class="dh"><button id="dback">Menu</button><h2 id="dt">Tiny Town</h2><button id="dq">Help</button></div>
+<canvas id="dv" aria-hidden="true"></canvas><p id="djob"></p><div style="height:10px"></div><div id="dres" hidden></div>
+<ol id="dlist" aria-label="Rumors so far"></ol>
+<form id="dform" autocomplete="off"><input id="din" maxlength="60" placeholder="What is it really?" aria-label="Your guess" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button id="dgo">Guess</button><button type="button" id="dskip">Ask someone else</button></form><p id="dmsg" aria-live="polite"></p></div></dialog>
+<dialog id="dhelp" aria-labelledby="dhh"><h2 id="dhh">How to play</h2><p>The town is gossiping about something famous: a person, a place, a story or an event. Guess what it really is.</p><p>The first rumor is the most mangled. Every wrong guess brings you a clearer one.</p><p>You get five rumors. Fewer is better.</p><button id="dplay">Got it</button><button id="dlong">Rules for Own the town</button></dialog>
 <dialog id="sure" aria-labelledby="sh"><h2 id="sh">Start over?</h2><p id="st"></p><div><button id="no" autofocus>Keep my game</button><button id="yes">Start over</button></div></dialog>
 <dialog id="paper" aria-label="The evening newspaper"><div class="mast">The Tiny Times</div><div class="date"><span id="pd"></span><span id="pw"></span></div><h2 id="ph"></h2><p id="pb"></p><div class="cols" id="pc"></div><button id="next">Wake up tomorrow</button></dialog>
 <script>
@@ -294,18 +289,45 @@ function morning(){
 }
 /*END*/
 /*DAY*/
-const NIGHTS=6,EPOCH=Date.UTC(2026,11,27);
+// [shop, answer, other accepted answers, five rumors from most mangled to clearest]
+const EPOCH=Date.UTC(2026,11,27),TALES=[
+[5,"The Moon landing","apollo 11|neil armstrong|moon|moon walk|first man on the moon|apollo|buzz aldrin",["Two men went for a walk on the cheese.","It took them four days to reach the counter.","A third man had to wait outside with the engine running.","They left a flag, and their footprints are still there.","July 1969. One small step."]],
+[3,"Napoleon","napoleon bonaparte|bonaparte",["A customer wears his hat sideways and has opinions about Europe.","Everyone says he's too short for the hat. He was about average.","He went to Russia without packing properly.","They sent him to live on an island. He came back, so they picked a farther island.","French emperor, hand in his waistcoat, lost at Waterloo."]],
+[0,"Hansel and Gretel","hansel|gretel|hansel gretel|hansel & gretel",["Two kids ate the bakery. Not the bread. The bakery.","They dropped crumbs everywhere, on purpose.","Birds ate the crumbs, so now nobody can find the way home.","The baker lives in the woods and keeps offering the boy seconds.","A brother, a sister, a gingerbread house, and a witch who met her own oven."]],
+[4,"Robin Hood","robinhood|robin of locksley",["A man keeps making withdrawals from one account and deposits into everyone else's.","The rich customers hate him. The poor ones can't seem to describe him.","He wears green and lives in the woods with his coworkers.","The sheriff has taken it very personally.","Nottingham, Sherwood Forest, bow and arrow."]],
+[1,"New Year's Eve","new year|new years|new years eve|new years day|nye",["The whole town stared at the clock for ten seconds, then screamed.","Everyone promised the clock they would take up jogging.","Somebody dropped a ball and a million people cheered.","People sang a song nobody knows the words to.","It's December 31st. Count backwards from ten."]],
+[2,"The Loch Ness Monster","loch ness|nessie|lochness monster",["Gill says he has the biggest fish in the world. Nobody has seen it.","There is one good photo, and it's mostly water.","The photo turned out to be a toy submarine.","It's shy, it has a long neck, and it's wonderful for tourism.","A deep lake in Scotland. Friends call her Nessie."]],
+[5,"Pac-Man","pacman|pac man|ms pac man",["A cheese with one slice missing is eating everything in the shop.","It lives in a maze and it never stops chewing.","Four ghosts are after it. One of them is named Clyde.","When it eats the big one, the ghosts turn blue and run.","Yellow circle, arcade game, 1980."]],
+[3,"Medusa","gorgon|the gorgon",["The hatter won't do her fitting. Her hair bites.","Nobody who has looked at her has complained. Or moved.","The shop suddenly has a lot of statues.","A man beat her by using his shield as a mirror.","Greek myth, snakes for hair, turns you to stone."]],
+[0,"Marie Antoinette","marie antoinnette|queen marie antoinette",["A customer heard the bread was gone and suggested dessert.","She has never stood in a line in her life.","Her hair was taller than the oven.","She lives in a palace with a hall of mirrors, and the neighbors are furious.","The last queen of France before the Revolution. She probably never said the cake thing."]],
+[4,"The Trojan Horse","trojan war|troy|trojan",["Someone left an enormous gift outside the bank, and the guards wheeled it in.","One person said not to trust it. Nobody listened.","The gift was very heavy, and it coughed.","It ended a ten-year argument overnight.","Greek soldiers, hiding inside a wooden animal."]],
+[1,"Big Ben","elizabeth tower|bigben|clock tower|the clock tower",["The shop's most famous clock is named after a man nobody can agree on.","Everyone points at the clock, but the name belongs to the bell.","It's next door to a building full of people shouting politely.","It has been bonging beside the Thames since 1859.","London. Westminster. First name Big."]],
+[2,"Pinocchio","pinochio|pinnochio|pinocchio and geppetto",["Gill opened up a very big fish and found a carpenter living in it.","The carpenter was looking for his son, who is also made of wood.","You can always tell when the boy is fibbing.","He wants to be real. A cricket has been giving him advice.","A puppet whose nose grows when he lies."]],
+[5,"The Grand Canyon","grandcanyon|colorado river",["The biggest hole in the cheese took millions of years.","Nobody dug it. It was mostly a leak.","People drive for days to stand at the edge and say it's big.","You can ride to the bottom on a mule.","Arizona. The Colorado River did it."]],
+[3,"Abraham Lincoln","lincoln|abe lincoln|honest abe",["The tallest customer bought the tallest hat and kept his paperwork in it.","He's on the money, but only the small money.","He once gave a speech at a cemetery that took about two minutes.","He has a gigantic chair in Washington and never gets up.","The 16th U.S. president. Beard, stovepipe hat."]],
+[0,"The Gingerbread Man","gingerbread|gingerbread boy|gingerbread cookie|ginger bread man",["One of the cookies quit.","It walked out of the oven and wouldn't stop for anyone.","An old woman, a cow and a horse are all chasing it.","It won't stop bragging about how fast it is.","A fox offered it a ride across the river. It had icing buttons and poor judgment."]],
+[4,"King Midas","midas|midas touch|the midas touch",["One customer's hands keep improving the furniture.","The bank adores him. He hasn't eaten in days.","He can't hug anyone, for financial reasons.","He was granted one wish and didn't think it through.","Everything he touched turned to gold."]],
+[1,"Peter Pan","neverland|never land",["Something swallowed an alarm clock, and now you can hear it coming.","One customer absolutely refuses to get any older.","He flew in through the window to look for his shadow.","A man with one hand is terrified of the ticking.","Neverland, Tinker Bell, Captain Hook and a crocodile."]],
+[2,"The Little Mermaid","little mermaid|ariel|mermaid",["One of Gill's regulars traded her voice for something to put shoes on.","She grew up under the counter. Very far under.","Her father owns a very large fork.","There's a statue of her on a rock in Copenhagen.","Half girl, half fish, in love with a prince."]],
+[5,"The Pyramids","pyramid|great pyramid|great pyramids|pyramids of giza|great pyramid of giza|egyptian pyramids|giza|pyramids of egypt|sphinx",["Someone stacked giant cheese wedges in the sand and won't explain how.","The biggest took about 20 years and was for one customer.","He planned to take everything with him.","There's a lion with a man's face out front. The nose is missing.","Giza, Egypt. Pharaohs. Triangles."]],
+[3,"Sherlock Holmes","sherlock|holmes",["A customer looked at the hatter once and knew what he'd had for breakfast.","His hat has a front at both ends.","He never existed, but people still send letters to his house.","His roommate is a doctor who writes everything down.","The detective at 221B Baker Street."]],
+[0,"The Leaning Tower of Pisa","leaning tower|tower of pisa|pisa|leaning tower of piza",["The wedding cake is not straight.","The baker noticed it tilting at the third layer and kept going.","It took about 200 years and still came out crooked.","Tourists keep pretending to hold it up.","A white marble bell tower in Italy. It leans."]],
+[4,"The Mona Lisa","monalisa|la gioconda|la joconde",["The vault holds a picture of a woman who knows something.","It's smaller than everybody expected.","A man once walked out with it hidden under his clothes, and that made it famous.","She has no eyebrows and lives in Paris behind thick glass.","Leonardo da Vinci painted her. She's sort of smiling."]],
+[1,"Stonehenge","stone henge",["The oldest clock in the shop has no hands, no numbers and no roof.","It's at its best twice a year.","It's extremely heavy and nobody remembers ordering it.","Some of the parts came from Wales, long before trucks.","A ring of giant standing stones in a field in England."]],
+[2,"Moby-Dick","moby dick|mobydick|white whale|captain ahab|ahab",["A customer has a grudge against one particular fish.","He says it owes him a leg.","Gill keeps saying that technically it isn't a fish.","Somebody wrote a gigantic book about it, with a whole chapter on rope.","Captain Ahab and a white whale."]],
+[5,"Three Blind Mice","3 blind mice|blind mice",["The cheese shop's best customers can't see where they're going.","There are three of them, and they run everywhere.","They should not have bothered the farmer's wife.","Their tails are a sore subject.","It's a nursery rhyme. You may already be humming it."]],
+[3,"The Statue of Liberty","lady liberty|liberty|liberty island",["A very large French woman came in for a hat with spikes.","She arrived in about 350 pieces and had to be put together.","She used to be brown. Now she's green, and nobody is worried.","She has been holding her arm up since 1886.","New York Harbor. A torch, a tablet and a crown."]],
+[0,"The Great Fire of London","fire of london|london fire|great london fire|great fire",["The baker forgot to put something out.","It got a little warm on Pudding Lane.","The bakery is gone. So are about 13,000 houses.","One man buried his cheese in the garden to save it.","1666. It took most of the old city, and St Paul's Cathedral too."]],
+[4,"A Christmas Carol","scrooge|ebenezer scrooge|christmas carol|ebeneezer scrooge",["The richest man at the bank had visitors all night, and none of them used the door.","He went to bed hating everybody and woke up buying poultry.","His late business partner stopped by too. He rattled.","His clerk finally got a raise.","Charles Dickens, three ghosts, one very grumpy miser."]],
+[1,"Cinderella","cinderela|glass slipper",["A girl ran out of the clock shop and left half her outfit behind.","The second the big clock struck, her ride turned into groceries.","Her horses were mice. Nobody wants to discuss it.","A rich young man is now going door to door with one shoe.","Midnight, a fairy godmother and a glass slipper."]],
+[2,"The Titanic","rms titanic|sinking of the titanic",["The fish shop's fanciest tank lost a fight with an ice cube.","There was a band. They kept playing.","Everyone said it couldn't sink, so naturally it did.","It was the very first trip, and there weren't enough little boats.","April 1912. An ocean liner and an iceberg."]]];
 function dayNo(d=new Date()){return Math.max(1,Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-EPOCH)/864e5)+1)}
 function rng(a){a=Math.imul(a^0x9e3779b9,0x85ebca6b)>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function mix(a,f){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(f()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function puzzle(n){
- const all=RU.flatMap((l,t)=>l.map(x=>[t,x])),block=Math.floor((n-1)/all.length),[t,l]=mix(all,rng(5000+block))[(n-1)%all.length],f=rng(n);for(let i=0;i<5;i++)f();
- const c=mix([0,1,2,3,4,5,6,7],f).slice(0,4),out=[0,1,2,3,4,5,6,7].filter(i=>!c.includes(i)),N=i=>FOLK[i][0],k=Math.floor(f()*3);let clue;
- if(k==0)clue=`${N(out[Math.floor(f()*4)])} has nothing to do with it.`;
- else if(k==1){const a=Math.floor(f()*3),b=a+1+Math.floor(f()*(3-a));clue=`${N(c[a])} will hear it before ${N(c[b])} does.`}
- else{const [w,p]=[["gossips",[0,4]],["worriers",[2,6]],["dreamers",[3,7]]][Math.floor(f()*3)],q=p.filter(i=>c.includes(i)).length;clue=q==2?`Both ${w} are in on it.`:q?`Only one of the two ${w} is in on it.`:`Neither of the ${w} is in on it.`}
- return{n,t,l,c,clue}}
-const mark=(g,c)=>g.map((x,i)=>x==c[i]?"g":c.includes(x)?"y":"x").join("");
+function puzzle(n){const [t,a,al,c]=TALES[(n-1)%TALES.length];return{n,t,a,al:[a,...al.split("|")].map(norm),c,who:mix([0,1,2,3,4,5,6,7],rng(n)).slice(0,5)}}
+function norm(x){return x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/['\u2019.]/g,"").replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim().replace(/^(its|it is|is it) /,"").replace(/^(the|a|an) /,"")}
+function near(a,b){const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const q=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]!=b[j-1]));p=q}}return m[b.length]}
+function right(g,D){const x=norm(g);if(!x)return false;return D.al.some(a=>x==a||a.length>4&&near(x,a)<=(a.length>8?2:1)||a.length>4&&x.split(" ").length<8&&(" "+x+" ").includes(" "+a+" "))}
 /*YAD*/
 const $=i=>document.getElementById(i),cv=$("view"),c=cv.getContext("2d"),off=document.createElement("canvas"),o=off.getContext("2d");
 let sp=1,tgt=2,arm=null,sel=null,sc=2,cssW=700,flash=0;
@@ -507,75 +529,49 @@ function slim(s){if(s.folk.length>8){s.folk=s.folk.slice(0,8);s.res=Math.round(s
 function load(k){try{const s=JSON.parse(localStorage.getItem(k));return s&&s.v==1&&s.folk?.length>=8?slim(s):null}catch(e){return null}}
 function adopt(s){S=slim(s);S.eve=0;S.mode??="free";const m=Math.max(...S.folk.map(p=>p.x),1);if(m>W-8||m<W*.6)for(const p of S.folk){p.x=p.x/m*(W-12);p.path=[]}}
 function begin(){$("intro").close();S.eve=0;sel=null;arm=null;$("who").textContent="Tap a resident to see what they have heard and who they believe.";setSp(1);linesUI();allUI();ask()}
-let D=null,cur=[],act=null;
-const RANK=["Suspiciously lucky","Criminal mastermind","Master gossip","Town whisperer","Loose lips","Nearly caught"];
-function dload(){let o;try{o=JSON.parse(localStorage.getItem("tinytowndaily"))}catch(e){}return o&&o.st?o:{n:0,g:[],st:{p:0,w:0,s:0,m:0,d:[0,0,0,0,0,0],lw:0}}}
+let D=null;
+const RANK=["You started this one, didn't you?","Suspiciously well informed.","Good ears.","You got there.","Just in time."],ICON=["\u{1F956}","\u{1F570}\uFE0F","\u{1F41F}","\u{1F3A9}","\u{1F3E6}","\u{1F9C0}"];
+function dload(){let o;try{o=JSON.parse(localStorage.getItem("tinytowntold"))}catch(e){}return o&&o.st?o:{n:0,g:[],ok:0,st:{p:0,w:0,s:0,m:0,lw:0}}}
 let DS=dload();
-const dsave=()=>{try{localStorage.setItem("tinytowndaily",JSON.stringify(DS))}catch(e){}};
-const won=()=>DS.g.some(g=>mark(g,D.c)=="gggg"),over=()=>won()||DS.g.length>=NIGHTS;
-function today(){const n=dayNo();if(!D||D.n!=n)D=puzzle(n);if(DS.n!=n){DS.n=n;DS.g=[];cur=[]}}
-function dailyLabel(){DS=dload();today();return over()?"See today's result":DS.g.length?"Finish today's rumor":"Play today's rumor"}
-function openDaily(){today();cur=[];act=null;$("daily").showModal();$("daily").scrollTop=0;dui();let k;try{k=localStorage.getItem("tinytowndailyseen");localStorage.setItem("tinytowndailyseen","1")}catch(e){}if(!k)$("dhelp").showModal()}
-const found=()=>[0,1,2,3].map(i=>DS.g.slice(0,act?act.row:99).some(g=>g[i]==D.c[i])||!!act&&act.k>i&&DS.g[act.row][i]==D.c[i]);
-function face(cx,i){cx.clearRect(0,0,24,36);man(cx,i,12,32,1,0,0,0)}
+const dsave=()=>{try{localStorage.setItem("tinytowntold",JSON.stringify(DS))}catch(e){}},over=()=>DS.ok||DS.g.length>=5;
+function today(){const n=dayNo();if(!D||D.n!=n)D=puzzle(n);if(DS.n!=n){DS.n=n;DS.g=[];DS.ok=0}}
+function dailyLabel(){DS=dload();today();return over()?"See today's answer":DS.g.length?"Back to today's rumor":"Hear today's rumor"}
+function openDaily(){today();$("din").value="";$("dmsg").textContent="";$("daily").showModal();$("daily").scrollTop=0;$("dres").replaceChildren();dui();if(!over()&&matchMedia("(pointer:fine)").matches)$("din").focus();else $("dback").focus();if(!muted&&ac&&!over())babble(D.who[DS.g.length],5)}
 function dui(){
- const b=D.l[0]<0,sh=SH[D.t].s,bank=D.t==BANK,fin=over()&&!act,F=found(),n=F.filter(Boolean).length,W1=won()&&!act;
- $("dt").textContent="Daily rumor #"+D.n;
- $("dgoal").textContent=bank?(b?"Start a run on the bank":"Make everyone love the bank"):b?`Put ${sh} out of business`:`Send ${sh} soaring`;
- $("dprice").textContent=bank?(W1&&b?"Empty":(b?320-60*n:320+80*n)+(W1?200:0)+" coins"):W1&&b?"Closed":(b?20-4*n:20+6*n)+(W1?10:0)+" coins";
- $("dclue").textContent="Overheard: "+D.clue;
- $("dgrid").innerHTML=Array.from({length:fin?DS.g.length:NIGHTS},(_,r)=>{const g=DS.g[r],m=g&&mark(g,D.c),live=!g&&r==DS.g.length&&!fin&&!act;
-  return `<div class="${g?"old":live?"":"wait"}" role="group" aria-label="Night ${r+1}">`+[0,1,2,3].map(i=>{const show=g&&(!act||r<act.row||i<act.k),x=g?g[i]:live?cur[i]:null,k=show?m[i]:"";
-   return `<${live&&x!=null?`button data-i="${i}"`:"span"} class="slot ${k}${act&&r==act.row&&i==act.k-1?" pop":""}">${x!=null?FOLK[x][0]:""}${k?` <i>${{g:"✓",y:"↔",x:"✕"}[k]}</i>`:""}</${live&&x!=null?"button":"span"}>`}).join("")+"</div>"}).join("");
- $("dgrid").querySelectorAll("button").forEach(e=>e.onclick=()=>{cur.splice(+e.dataset.i,1);dui()});
- const best={};DS.g.forEach((g,r)=>{const m=mark(g,D.c);g.forEach((x,i)=>{if(act&&(r>act.row||r==act.row&&i>=act.k))return;const o="xyg";if(best[x]==null||o.indexOf(m[i])>o.indexOf(best[x]))best[x]=m[i]})});
- if(!$("dkeys").children.length){$("dkeys").innerHTML=FOLK.map((f,i)=>`<button class="key"><canvas width="24" height="36"></canvas>${f[0]}</button>`).join("");[...$("dkeys").children].forEach((e,i)=>{face(e.firstChild.getContext("2d"),i);e.onclick=()=>pick(i)})}
- [...$("dkeys").children].forEach((e,i)=>{e.className="key "+(best[i]||"");e.disabled=cur.includes(i)});
- $("ddel").disabled=!cur.length||!!act;$("dgo").disabled=cur.length<4||!!act;$("dgo").textContent=cur.length<4?`Pick ${4-cur.length} more`:"Whisper it";
- $("dplayer").hidden=fin;
- $("dstory").replaceChildren(...[0,1,2,3].map(i=>{const li=document.createElement("li"),a=document.createElement("b"),t=document.createElement("span"),k=F[i]||fin;a.textContent=k?FOLK[D.c[i]][0]:["First","Second","Third","Fourth"][i];t.textContent=k||i==0?`"${D.l[i+1]}"`:"Nobody has let this slip yet";if(!k&&i)t.className="un";li.append(a,t);return li}));
- result(fin)}
-function pick(i){if(act||over()||cur.includes(i)||cur.length>3)return;cur.push(i);$("dmsg").textContent="";wake();if(!muted&&ac)babble(i,2);dui()}
-function guess(){
- if(cur.length<4||act||over())return;today();if(DS.g.some(g=>g.join()==cur.join())){$("dmsg").textContent="You already tried that exact line.";return}
- DS.g.push(cur);cur=[];const w=won(),done=over(),st=DS.st;
- if(done){st.p++;if(w){st.w++;st.s=st.lw==D.n-1?st.s+1:1;st.lw=D.n;st.m=Math.max(st.m,st.s);st.d[DS.g.length-1]++}else st.s=0}dsave();
- act={row:DS.g.length-1,k:0,at:performance.now()};play("whisper");dui();
- const next=()=>{if(!act)return;act.k++;const i=act.k-1;if(i<4){act.at=performance.now();const m=mark(DS.g[act.row],D.c)[i];try{if(!muted&&ac)m=="g"?(babble(DS.g[act.row][i],3),tone(520+i*130,.22,.18,.05,"triangle")):m=="y"?babble(DS.g[act.row][i],2):tone(170,0,.12,.05)}catch(e){}dui();setTimeout(next,calm.matches?150:850);return}
-  act=null;dui();if(w)play("won");else if(done){play("goat");setTimeout(()=>play("time"),500)}
-  else{const m=mark(DS.g.at(-1),D.c),g=[...m].filter(x=>x=="g").length,l=NIGHTS-DS.g.length;$("dmsg").textContent=(g?`${g} in place. `:"")+(l==1?"One night left. The goat looks nervous.":l+" nights left.")}
-  if(done)setTimeout(()=>$("dres").scrollIntoView({block:"nearest",behavior:"smooth"}),500)};
- setTimeout(next,calm.matches?50:450)}
-function shareText(){const w=won();return `Tiny Town Rumors #${D.n} ${w?DS.g.length:"X"}/6\n${w?RANK[DS.g.length-1]:"The goat took the blame"}\n\n${DS.g.map(g=>[...mark(g,D.c)].map(x=>({g:"🟩",y:"🟨",x:"⬜"})[x]).join("")).join("\n")}\n\n${/^http/.test(location.origin)?location.origin:"https://tiny-town-pi.vercel.app"}`}
+ const fin=over(),k=fin?4:DS.g.length;$("dt").textContent="Tiny Town #"+D.n;
+ $("djob").textContent=fin?`Today's gossip came from ${SH[D.t].s}.`:`Something famous happened at ${SH[D.t].s}. What is everyone really talking about?`;
+ $("dlist").replaceChildren(...D.c.slice(0,k+1).map((t,i)=>{const li=document.createElement("li"),cx=document.createElement("canvas"),d=document.createElement("div"),b=document.createElement("b"),q=document.createElement("q");li.className=!fin&&i==k?"now":"past";cx.width=24;cx.height=36;man(cx.getContext("2d"),D.who[i],12,32,1,0,0,0);b.textContent=FOLK[D.who[i]][0];q.textContent=t;d.append(b,q);
+  if(i<DS.g.length){const s=document.createElement(DS.ok&&i==DS.g.length-1?"b":"s"),g=DS.g[i];if(s.tagName=="S"){s.textContent=g||"";if(g)d.append(s)}else{s.textContent="You got it here.";s.style.color="var(--up)";d.append(s)}}
+  li.append(cx,d);return li}));
+ $("dform").hidden=fin;const last=DS.g.length==4;$("dskip").textContent=last?"Give up":"Ask someone else";result(fin)}
+function answer(g){
+ if(over())return;const ok=g!=null&&right(g,D);if(g!=null&&!norm(g)){$("din").focus();return}
+ if(g!=null&&!ok&&DS.g.some(x=>x&&norm(x)==norm(g))){$("dmsg").textContent="You already guessed that.";$("din").select();return}
+ DS.g.push(g==null?"":g.trim());DS.ok=ok?1:0;const st=DS.st;
+ if(over()){st.p++;if(ok){st.w++;st.s=st.lw==D.n-1?st.s+1:1;st.lw=D.n;st.m=Math.max(st.m,st.s)}else st.s=0}dsave();$("din").value="";dui();
+ if(ok){play("won");$("daily").scrollTo({top:0,behavior:"smooth"})}else if(over()){play("goat");$("daily").scrollTo({top:0,behavior:"smooth"})}
+ else{const n=5-DS.g.length;$("dmsg").textContent=(g==null?"":"Not that. ")+(n==1?"Last rumor. The goat looks nervous.":`${FOLK[D.who[DS.g.length]][0]} has heard more. ${n} rumors left.`);if(!muted&&ac)babble(D.who[DS.g.length],5);$("dlist").lastChild.scrollIntoView({block:"nearest"});if(g!=null)$("din").focus()}}
+function shareText(){const k=DS.g.length;return `Tiny Town #${D.n} ${ICON[D.t]}\n${"\u{1F649}".repeat(DS.ok?k-1:5)}${DS.ok?"\u{1F442}":"\u{1F410}"}\n${DS.ok?`Got it on rumor ${k} of 5`:"The goat took the blame"}\n${/^http/.test(location.origin)?location.origin:"https://playtinytown.vercel.app"}`}
 function result(fin){
- const R0=$("dres");R0.hidden=!fin;if(!fin){R0.replaceChildren();return}if(R0.dataset.n==D.n&&R0.children.length)return;R0.dataset.n=D.n;$("dmsg").textContent="";
- const w=won(),st=DS.st,N=D.c.map(i=>FOLK[i][0]),mk=(t,x,id)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(id)e.id=id;return e};
- const m=mk("div","The Tiny Times");m.className="mast";const chain=`${N[0]}, ${N[1]}, ${N[2]} and ${N[3]}`,sh=SH[D.t].s;
- const end=D.t==BANK?(D.l[0]<0?"By morning the vault was empty.":"By morning people were hugging the building."):D.l[0]<0?`By morning ${sh} had closed.`:`By morning shares in ${sh} had doubled.`;
- const box=mk("div",null,"dstats");box.innerHTML=[[st.p,"played"],[Math.round(st.p?st.w/st.p*100:0)+"%","solved"],[st.s,"streak"],[st.m,"best streak"]].map(a=>`<span><b>${a[0]}</b>${a[1]}</span>`).join("");
- const di=mk("div");di.className="dist";const mx=Math.max(1,...st.d);di.innerHTML=st.d.map((v,i)=>`<div class="${w&&i==DS.g.length-1?"me":""}">${i+1}<i style="--w:${v/mx*100}%">${v}</i></div>`).join("");
+ const R0=$("dres");R0.hidden=!fin;if(!fin||R0.children.length)return;$("dmsg").textContent="";
+ const st=DS.st,mk=(t,x,id)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(id)e.id=id;return e},m=mk("div","The Tiny Times"),rk=mk("p",DS.ok?`${RANK[DS.g.length-1]} Rumor ${DS.g.length} of 5.`:"Nobody worked it out, so the goat took the blame.");m.className="mast";rk.className="rank";
+ const lo=x=>x.replace(/\.$/,""),box=mk("div",null,"dstats");box.innerHTML=[[st.p,"played"],[Math.round(st.p?st.w/st.p*100:0)+"%","solved"],[st.s,"streak"],[st.m,"best streak"]].map(a=>`<span><b>${a[0]}</b>${a[1]}</span>`).join("");
  const b=mk("button","Share result","dshare");b.onclick=async()=>{const t=shareText();try{if(navigator.share&&matchMedia("(pointer:coarse)").matches){await navigator.share({text:t});return}await navigator.clipboard.writeText(t);b.textContent="Copied. Go tell someone."}catch(e){if(e.name=="AbortError")return;if(!$("dcopy")){const a=mk("textarea",t,"dcopy");a.readOnly=true;b.after(a);a.select()}}};
- R0.replaceChildren(m,mk("h3",w?D.l[4].toUpperCase():"GOAT BLAMED FOR RUMOR"),mk("p",w?`It began as "${D.l[1]}." Then it passed through ${chain}, who each improved it. ${end}`:`Six nights of whispering, and the town wanted a culprit. The goat could not account for its movements. The rumor was meant for ${chain}.`),mk("p",w?RANK[DS.g.length-1]+`, solved in ${DS.g.length}.`:""),box,di,b,mk("p","","dnext"));tick()}
-function tick(){const e=$("dnext");if(!e)return;const d=new Date(),x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d,h=x/36e5|0,p=v=>String(v).padStart(2,"0");e.textContent=dayNo()!=D.n?"A new rumor is ready. Go back to the menu to play it.":`Next rumor in ${h}:${p(x/6e4%60|0)}:${p(x/1e3%60|0)}`}
-setInterval(()=>{if($("daily").open)tick()},1000);
-$("ddel").onclick=()=>{cur.pop();dui()};$("dgo").onclick=guess;$("dback").onclick=()=>$("daily").close();$("daily").addEventListener("close",()=>{act=null;menu()});$("dq").onclick=()=>$("dhelp").showModal();
-$("dplay").onclick=()=>$("dhelp").close();$("dlong").onclick=()=>{$("dhelp").close();$("help").click()};
-addEventListener("keydown",e=>{if(!$("daily").open||$("dhelp").open||$("guide").open||e.metaKey||e.ctrlKey||e.altKey||act)return;if(e.key=="Backspace"){cur.pop();dui();return}if(e.key=="Enter"&&cur.length==4&&!(e.target.matches&&e.target.matches("#dback,#dq,#ddel"))){e.preventDefault();guess();return}const i=FOLK.findIndex(f=>f[0][0].toLowerCase()==e.key.toLowerCase());if(i>=0&&e.key.length==1)pick(i)});
+ R0.replaceChildren(m,mk("h3","It was "+D.a.replace(/^(The|A) /,x=>x.toLowerCase())),mk("p",`By the time it reached ${FOLK[D.who[0]][0]}, the story was: "${lo(D.c[0])}."`),rk,box,b,mk("p","","dnext"));tick()}
+function tick(){const e=$("dnext");if(!e)return;const d=new Date(),x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d,h=x/36e5|0,p=v=>String(v).padStart(2,"0");e.textContent=dayNo()!=D.n?"There's a new rumor. Go back to the menu to hear it.":`Next rumor in ${h}:${p(x/6e4%60|0)}:${p(x/1e3%60|0)}`}
+setInterval(()=>{if($("daily").open&&D)tick()},1000);
+$("dform").onsubmit=e=>{e.preventDefault();wake();answer($("din").value)};$("dskip").onclick=()=>answer(null);$("din").oninput=()=>{$("dmsg").textContent=""};
+$("dback").onclick=()=>$("daily").close();$("daily").addEventListener("close",menu);$("dq").onclick=()=>$("dhelp").showModal();$("dplay").onclick=()=>$("dhelp").close();$("dlong").onclick=()=>{$("dhelp").close();$("help").click()};
 function dscene(t0){
- const el=$("dv"),cw=el.clientWidth,z=2,rt=Math.min(2,devicePixelRatio||1),w=Math.ceil(cw/z),ch2=el.clientHeight,h=ch2/z,B=h-34,q=Math.round,t=calm.matches?3:t0,k2=el.getContext("2d");if(!cw)return;
+ const el=$("dv"),cw=el.clientWidth,z=2,rt=Math.min(2,devicePixelRatio||1),w=Math.ceil(cw/z),ch2=el.clientHeight,h=ch2/z,B=h-30,q=Math.round,t=calm.matches?3:t0,k2=el.getContext("2d");if(!cw)return;
  if(off.width!=w||off.height!=h){off.width=w;off.height=h}const pw=q(cw*rt),ph=q(ch2*rt);if(el.width!=pw||el.height!=ph){el.width=pw;el.height=ph}
- const f=Math.min(1,DS.g.length/NIGHTS),g=o.createLinearGradient(0,0,0,B);g.addColorStop(0,"#5a2a63");g.addColorStop(.6,"#d9575a");g.addColorStop(1,"#ffc37a");o.fillStyle=g;o.fillRect(0,0,w,h);
- for(let x=0;x<w;x++)R("#8f4070",x,B-22-q(Math.sin(x/33)*7),1,40);R("#55703f",0,B-6,w,h);R("#d3a274",0,B,w,h);for(let i=0;i<50;i++)R(i%3?"#c4925f":"#e6bd8c",(i*73)%w,B+3+(i*37)%30,5,2);
- const keep=[tgt,S.shut],W1=won()&&!act;tgt=-1;S.shut=SH.map((_,i)=>i==D.t&&W1&&D.l[0]<0?1:0);
- const row=[D.t,...[0,1,2,3,4,5].filter(i=>i!=D.t)],at=[0,-1,1,-2,2,3];for(let k=-4;k<=4;k++)tree(w/2+(k+.5)*84,B+1,k%2);
+ const g=o.createLinearGradient(0,0,0,B);g.addColorStop(0,"#5a2a63");g.addColorStop(.6,"#d9575a");g.addColorStop(1,"#ffc37a");o.fillStyle=g;o.fillRect(0,0,w,h);
+ for(let x=0;x<w;x++)R("#8f4070",x,B-22-q(Math.sin(x/33)*7),1,40);R("#55703f",0,B-6,w,h);R("#d3a274",0,B,w,h);for(let i=0;i<50;i++)R(i%3?"#c4925f":"#e6bd8c",(i*73)%w,B+3+(i*37)%26,5,2);
+ const keep=[tgt,S.shut];tgt=-1;S.shut=[0,0,0,0,0,0];const row=[D.t,...[0,1,2,3,4,5].filter(i=>i!=D.t)],at=[0,-1,1,-2,2,3];for(let k=-4;k<=4;k++)tree(w/2+(k+.5)*84,B+1,k%2);
  row.forEach((i,k)=>{o.save();o.translate(q(w/2+at[k]*84)-q(bx(i)),B-(i<3?90:188));shop(i,true);o.restore()});[tgt,S.shut]=keep;
- const line=act?DS.g[act.row]:cur.length?cur:DS.g.at(-1)||[],xs=[.13,.38,.63,.88].map(a=>w*a),m=line.length==4&&!cur.length?mark(line,D.c):"";
- line.forEach((i,k)=>man(o,i,q(xs[k]),B+24,1,act?act.k-1==k:0,t,m[k]=="g"&&(!act||act.k>k)?.5:m[k]=="x"&&(!act||act.k>k)?-.5:0));
- const gx=q(w/2+Math.sin(t*.12)*w*.3),F=(k,a,y,ww,hh)=>R(k,gx+a,h-4+y,ww,hh);F("#fffaf0",-7,-10,12,6);F("#d9d0c4",-7,-5,12,1);for(const l of [-6,-3,1,3])F("#d9d0c4",l,-4,2,4);F("#fffaf0",4,-15,6,6);F("#8a6a4a",4,-18,2,3);F("#8a6a4a",7,-18,2,3);F("#2c1836",7,-13,1,1);
- if(f>.4){o.fillStyle=`rgba(43,23,84,${(f-.4)*.5})`;o.fillRect(0,0,w,h)}
- k2.imageSmoothingEnabled=false;const d=z*rt;k2.drawImage(off,0,0,w*d,h*d);
- if(act&&act.k>0){const k=act.k-1;bubble(k2,m[k]=="g"?D.l[k+1]:m[k]=="y"?"I come in somewhere else.":"Never heard of it.",xs[k],B-4,d,rt,14,190,pw)}
- else if(!act&&!line.length)bubble(k2,D.l[1],w/2,B-4,d,rt,14,220,pw)}
+ const k=over()?4:DS.g.length,xs=[.1,.29,.48,.67,.86];for(let i=0;i<=k;i++){const x=q(w*xs[i]),y=B+20;man(o,D.who[i],x,y,1,!over()&&i==k,t,0);if(!over()&&i==k){R("#2b1740",x-8,y-37,18,10);R("#fffdf6",x-7,y-36,16,8);for(let j=0;j<3;j++)if((t*3|0)%4>j)R("#2b1740",x-4+j*5,y-33,2,2)}}
+ const gx=q(w/2+Math.sin(t*.12)*w*.3),F=(k,a,y,ww,hh)=>R(k,gx+a,h-2+y,ww,hh);F("#fffaf0",-7,-10,12,6);F("#d9d0c4",-7,-5,12,1);for(const l of [-6,-3,1,3])F("#d9d0c4",l,-4,2,4);F("#fffaf0",4,-15,6,6);F("#8a6a4a",4,-18,2,3);F("#8a6a4a",7,-18,2,3);F("#2c1836",7,-13,1,1);
+ k2.imageSmoothingEnabled=false;const d=z*rt;k2.drawImage(off,0,0,w*d,h*d)}
 function sure(g,then){if(!g)return then();
  $("st").textContent=g.me?`You are on day ${g.day} with ${Math.floor(g.me.coin)} coins and ${SH.filter((_,i)=>i==BANK?g.me.bank:g.me.sh[i]>=NEED).length} of 6 owned. This run will be erased.`:`Your free-play town is on day ${g.day}. It will be erased.`;
  $("no").onclick=()=>$("sure").close();$("yes").onclick=()=>{$("sure").close();then()};$("sure").showModal()}
