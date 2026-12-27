@@ -124,6 +124,11 @@ h1{font-size:clamp(32px,5vw,44px);margin-right:auto}
 <h3>The bank</h3><p>Coins in the bank earn 8% a night, but if it fails you lose most of them. Move them to the mattress before a line forms. The bank gets cheaper to buy as its vault empties. If it fails while you own it, you lose it.</p>
 <h3>Suspicion</h3><p>Whispering raises it, and so does buying after your own bad rumor or selling after your own good one. It drops each night. When it fills up, the goat takes the blame. If it fills up again, you are exiled.</p></div>
 <div id="gfoot"><button id="gx">Back to town</button></div></dialog>
+<style>
+#sure{border:4px solid #2b1740;border-radius:6px;padding:clamp(18px,4vw,28px);width:min(420px,calc(100vw - 24px));background:var(--card);color:var(--ink)}#sure::backdrop{background:#1a0c2bb3}#sure h2{font-size:32px;margin-bottom:8px}
+#sure div{display:grid;gap:8px;margin-top:18px}#yes{background:var(--hot);color:light-dark(#fff,#2b1740)}
+</style>
+<dialog id="sure" aria-labelledby="sh"><h2 id="sh">Start over?</h2><p id="st"></p><div><button id="no" autofocus>Keep my game</button><button id="yes">Start over</button></div></dialog>
 <dialog id="paper" aria-label="The evening newspaper"><div class="mast">The Tiny Times</div><div class="date"><span id="pd"></span><span id="pw"></span></div><h2 id="ph"></h2><p id="pb"></p><div class="cols" id="pc"></div><button id="next">Wake up tomorrow</button></dialog>
 <script>
 {
@@ -460,11 +465,14 @@ function slim(s){if(s.folk.length>8){s.folk=s.folk.slice(0,8);s.res=Math.round(s
 function load(k){try{const s=JSON.parse(localStorage.getItem(k));return s&&s.v==1&&s.folk?.length>=8?slim(s):null}catch(e){return null}}
 function adopt(s){S=slim(s);S.eve=0;S.mode??="free";const m=Math.max(...S.folk.map(p=>p.x),1);if(m>W-8||m<W*.6)for(const p of S.folk){p.x=p.x/m*(W-12);p.path=[]}}
 function begin(){$("intro").close();S.eve=0;sel=null;arm=null;$("who").textContent="Tap a resident to see what they have heard and who they believe.";setSp(1);linesUI();allUI();ask()}
+function sure(g,then){if(!g)return then();
+ $("st").textContent=g.me?`You are on day ${g.day} with ${Math.floor(g.me.coin)} coins and ${SH.filter((_,i)=>i==BANK?g.me.bank:g.me.sh[i]>=NEED).length} of 6 owned. This run will be erased.`:`Your free-play town is on day ${g.day}. It will be erased.`;
+ $("no").onclick=()=>$("sure").close();$("yes").onclick=()=>{$("sure").close();then()};$("sure").showModal()}
 function menu(){S.eve=1;const g=load("tinytown2");$("mCont").hidden=!g;$("mStory").className=g?"":"go";$("mStory").textContent=g?"Start over":"New game";
  if(g)$("mCont").textContent=`Continue, day ${g.day}`;
- $("mCont").onclick=()=>{adopt(g);begin()};$("mStory").onclick=()=>{fresh(1);begin();store();let k;try{k=localStorage.getItem("tinytownseen");localStorage.setItem("tinytownseen","1")}catch(e){}if(!k)$("help").click()};$("mHelp").onclick=()=>$("help").click();
+ $("mCont").onclick=()=>{adopt(g);begin()};$("mStory").onclick=()=>sure(g,()=>{fresh(1);begin();store();let k;try{k=localStorage.getItem("tinytownseen");localStorage.setItem("tinytownseen","1")}catch(e){}if(!k)$("help").click()});$("mHelp").onclick=()=>$("help").click();
  const f=S.mode!="story"&&S.day>1?S:load("tinytown1");$("mFree").textContent=f?`Free play, day ${f.day}`:"Free play";$("mNew").hidden=!f;
- $("mFree").onclick=()=>{f?adopt(f):fresh();begin()};$("mNew").onclick=()=>{fresh();begin();store()};
+ $("mFree").onclick=()=>{f?adopt(f):fresh();begin()};$("mNew").onclick=()=>sure(f,()=>{fresh();begin();store()});
  let b;try{b=JSON.parse(localStorage.getItem("tinytownbest"))}catch(e){}$("best").textContent=b?(b.won?`Best run: owned the town in ${b.d} days.`:`Best run: ${b.n} of 6 owned, ${b.v} coins.`):"";
  if(!$("intro").open)$("intro").showModal()}
 $("intro").addEventListener("cancel",e=>e.preventDefault());
