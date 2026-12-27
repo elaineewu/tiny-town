@@ -38,7 +38,7 @@ h1{font-size:clamp(32px,5vw,44px);margin-right:auto}
 @media(min-width:1000px){#game{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);align-items:start}}
 </style>
 <header><h1>Tiny town rumors</h1><span id="clock">Day 1, morning</span>
-<div id="speed" role="group" aria-label="Speed"><button id="s0" data-s="0">Pause</button><button id="s1" data-s="1" aria-pressed="true">Play</button><button id="s3" data-s="3">Fast</button></div><div id="tools"><button id="help">Help</button><button id="mute" aria-pressed="false">Sound on</button></div></header>
+<div id="speed" role="group" aria-label="Speed"><button id="s0" data-s="0">Pause</button><button id="s1" data-s="1" aria-pressed="true">Play</button><button id="s3" data-s="3">Fast</button></div><div id="tools"><button id="menu">Menu</button><button id="help">Help</button><button id="mute" aria-pressed="false">Sound on</button></div></header>
 <div id="game"><section>
 <div id="stage"><canvas id="view" role="img" aria-label="The town square, with residents walking between five shops and a bank"></canvas><div id="hint" aria-live="polite">Pick a target, pick a rumor, then tap someone to whisper it to.</div></div>
 <div id="meters"><div>Whispers left <span class="dots" id="wh"></span></div><div>Suspicion <span class="bar"><i id="sus" style="width:0"></i></span></div><div id="vault"></div></div>
@@ -95,13 +95,22 @@ h1{font-size:clamp(32px,5vw,44px);margin-right:auto}
 #paper button{width:100%;margin-top:18px;background:#1b1a18;color:#f3f0e8;border-color:#1b1a18;font-family:Figtree,sans-serif}
 </style>
 <style>
-#intro{border:4px solid #2b1740;border-radius:6px;padding:clamp(18px,4vw,30px);width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink)}
-#intro::backdrop{background:#1a0c2bb3}#intro h2{font-size:clamp(30px,7vw,42px);margin-bottom:10px}#intro ul{padding-left:20px;margin:12px 0 18px}#intro li{margin-bottom:6px}
-#intro div{display:grid;gap:6px}#intro .go{background:var(--hot);color:light-dark(#fff,#2b1740)}
+#intro{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#3a1c52;color:#fff4d6;overflow:hidden auto}
+#intro::backdrop{background:#3a1c52}
+#hv{position:fixed;inset:0;width:100%;height:100%;display:block}
+#home{position:relative;display:grid;justify-items:center;text-align:center;gap:clamp(10px,2vh,18px);padding:clamp(64px,8vh,110px) 20px 24px;max-width:1100px;margin:auto}
+#home h2{font-size:clamp(50px,min(11.5vw,13vh),128px);line-height:.92;color:#fff4d6;text-shadow:0 .055em 0 #d3223a,0 .11em 0 #2b1740;text-wrap:balance;margin-bottom:.08em}
+#home p{font-size:clamp(17px,2.2vw,21px);font-weight:600;max-width:34ch;text-wrap:balance}
+#home .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%}
+#home button{min-height:52px;padding:8px 22px;font-size:18px;background:#fffdf6;color:#2b1740;border:3px solid #2b1740;box-shadow:0 5px 0 #2b1740}
+#home button:hover{background:#ffe9a6}#home button:active{transform:translateY(4px);box-shadow:0 1px 0 #2b1740}#home button.go{background:#d3223a;color:#fff}#home button.go:hover{background:#b81a30}
+#home button[hidden]{display:none}#home button:focus-visible{outline-color:#ffd04f}
+#best:empty{display:none}#home #best{font-size:16px;color:#ffd04f}
+#hs{position:fixed;top:14px;right:14px;z-index:1;background:#2b1740;color:#fff4d6;border-color:#fff4d6}
+@media(max-width:560px){#home .row{display:grid;max-width:320px}}
 </style>
-<dialog id="intro" aria-labelledby="it"><h2 id="it">Own the town</h2><p>You have 50 coins, a gift for gossip, and 10 days to buy everything.</p>
-<ul><li>Hold 6 shares of a shop to own it. Own all five shops and the bank to win.</li><li>Whisper bad news, buy cheap, then whisper good news and sell high.</li><li>Push a shop below 6 coins and it closes, taking your shares with it.</li><li>The bank pays interest, but if it fails you lose most of your coins. Move them to the mattress first.</li><li>Trading right after your own rumor looks suspicious. The goat can only take the blame once.</li></ul>
-<div><button class="go" id="mCont" hidden>Continue</button><button class="go" id="mStory">Start with 50 coins</button><button id="mFree">Free play, just cause trouble</button><button id="mNew" hidden>Start a new free-play town</button></div><p id="best" style="margin-top:12px"></p></dialog>
+<dialog id="intro" aria-labelledby="it"><canvas id="hv" aria-hidden="true"></canvas><div id="home"><h2 id="it">Tiny town rumors</h2><p>You have 50 coins, a gift for gossip, and 10 days to buy everything.</p>
+<div class="row"><button class="go" id="mCont" hidden autofocus>Continue</button><button class="go" id="mStory">New game</button><button id="mFree">Free play</button><button id="mNew" hidden>New free play</button><button id="mHelp">How to play</button></div><p id="best"></p></div><button id="hs">Sound on</button></dialog>
 <style>
 #guide{border:4px solid #2b1740;border-radius:6px;padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink)}#guide::backdrop{background:#1a0c2bb3}
 #guide[open]{display:flex;flex-direction:column}#gbody{overflow-y:auto;padding:clamp(18px,4vw,30px)}#guide h2{font-size:clamp(30px,7vw,42px)}#guide h3{font:700 21px/1.1 "Pixelify Sans",Figtree,sans-serif;margin:20px 0 4px}#guide ol,#guide ul{margin:4px 0;padding-left:22px}#guide li{margin-bottom:4px}
@@ -308,6 +317,7 @@ function scene(t){
 }
 function wrap(t,m){const L=[];let l="";for(const w of t.split(" ")){if(l&&c.measureText(l+" "+w).width>m){L.push(l);l=w}else l=l?l+" "+w:w}L.push(l);return L}
 function draw(t){
+ if(off.width!=W||off.height!=H){off.width=W;off.height=H}
  scene(t);const d=cv.width/W;c.imageSmoothingEnabled=false;c.drawImage(off,0,0,cv.width,cv.height);
  const u=cv.width/cssW,fs=cssW<500?13:15;c.font=`600 ${fs*u}px Figtree,sans-serif`;c.textBaseline="top";
  c.textAlign="center";c.font=`800 ${13*u}px Figtree,sans-serif`;c.lineJoin="round";c.lineWidth=3.5*u;for(const p of S.folk){const n=FOLK[p.i][0],x=cl(p.x*d,22*u,cv.width-22*u),y=(p.y+3)*d;c.strokeStyle="#fffdf6";c.strokeText(n,x,y);c.fillStyle="#2b1740";c.fillText(n,x,y)}
@@ -320,6 +330,34 @@ function draw(t){
   n++;used.push([x,y,w,h]);c.fillStyle="#2b1740";c.fillRect(x-2*u,y-2*u,w+4*u,h+4*u);c.fillRect(p.x*d-3*u,y+h,6*u,7*u);c.fillStyle=p.say.k?"#fffdf6":"#ffe9a6";c.fillRect(x,y,w,h);c.fillStyle="#2b1740";L.forEach((l,i)=>c.fillText(l,x+7*u,y+6*u+i*fs*1.2*u))
  }
  for(const p of dots){const x=p.x*d,y=(p.y-29)*d;if(used.some(r=>x+6*d>r[0]&&x-6*d<r[0]+r[2]&&y+4*d>r[1]&&y-4*d<r[1]+r[3]))continue;c.fillStyle="#fffdf6";c.fillRect(x-5*d,y-3*d,11*d,6*d);c.fillStyle="#2b1740";for(const q of [-3,0,3])c.fillRect(x+q*d,y-d,d*1.5,d*1.5)}
+}
+const calm=matchMedia("(prefers-reduced-motion:reduce)"),hc=$("hv").getContext("2d");let ch={n:-1};
+function bubble(k,t,x,y,d,u,fs,max,wide){k.font=`600 ${fs*u}px Figtree,sans-serif`;k.textBaseline="top";const L=[];let l="";for(const w of t.split(" ")){if(l&&k.measureText(l+" "+w).width>max*u){L.push(l);l=w}else l=l?l+" "+w:w}L.push(l);
+ const w=Math.max(...L.map(l=>k.measureText(l).width))+20*u,h=L.length*fs*1.25*u+14*u,X=cl(x*d-w/2,6*u,wide-w-6*u),Y=y*d-h;k.fillStyle="#2b1740";k.fillRect(X-3*u,Y-3*u,w+6*u,h+6*u);k.fillRect(x*d-4*u,Y+h,8*u,10*u);k.fillStyle="#fffdf6";k.fillRect(X,Y,w,h);k.fillStyle="#2b1740";L.forEach((l,i)=>k.fillText(l,X+10*u,Y+8*u+i*fs*1.25*u))}
+function home(t0){
+ const el=$("hv"),cw=innerWidth,chh=innerHeight,z=cw<600?2:Math.max(2,Math.round(cw/410)),w=Math.ceil(cw/z),h=Math.ceil(chh/z),q=Math.round,rt=Math.min(2,devicePixelRatio||1),t=calm.matches?3:t0;
+ if(off.width!=w||off.height!=h){off.width=w;off.height=h}const pw=q(cw*rt),ph=q(chh*rt);if(el.width!=pw||el.height!=ph){el.width=pw;el.height=ph}
+ const B=h-66,g=o.createLinearGradient(0,0,0,B);for(const [a,k] of [[0,"#3a1c52"],[.38,"#7d2f66"],[.68,"#d9575a"],[.9,"#ffab62"],[1,"#ffd08a"]])g.addColorStop(a,k);o.fillStyle=g;o.fillRect(0,0,w,h);
+ for(let i=0;i<46;i++){const x=(i*127+31)%w,y=(i*53)%Math.max(40,q(B*.42));if(calm.matches||Math.sin(t*1.3+i*2)>-.6)R(i%4?"#ffe3b8":"#fff",x,y,i%7?1:2,i%7?1:2)}
+ disc("#ffe9b0",w*.8,B-62,17);disc("#fff6d8",w*.8-2,B-64,13);
+ for(let i=0;i<4;i++){const x=((i*131+t*(3+i))%(w+90))-60,y=B*(.4+i*.07);R("#ffc9a0",x,y,38,3);R("#ffdcb8",x+7,y-3,22,3);R("#e88a72",x+4,y+3,30,1)}
+ for(let x=0;x<w;x++){R("#a9476a",x,B-46-q(Math.sin(x/41)*9+Math.sin(x/17)*3),1,60);R("#6f3a63",x,B-24-q(Math.sin(x/57+2)*7),1,40)}
+ R("#55703f",0,B-8,w,h);R("#d3a274",0,B-1,w,40);R("#b98359",0,B+39,w,2);for(let i=0;i<70;i++)R(i%3?"#c4925f":"#e6bd8c",(i*73)%w,B+4+(i*37)%32,5,2);
+ for(let i=0;i<34;i++)R(["#fff4d6","#ffcf4a","#e0559a"][i%3],(i*97+i*i*31)%w,B+45+(i*i*7)%19,2,2);
+ const P=[2,3,0,4,5,1],st=80,keep=[tgt,S.shut];tgt=-1;S.shut=[0,0,0,0,0,0];
+ for(let k=-4;k<=4;k++)tree(w/2+(k+.5)*st,B+1,k%2);
+ P.forEach((i,k)=>{const x=q(w/2+(k-3)*st);o.save();o.translate(x-q(bx(i)),B-(i<3?90:188));shop(i,true);o.restore();
+  o.globalCompositeOperation="lighter";o.globalAlpha=.13;R("#ffb347",x-28,B-26,56,30);o.globalAlpha=1;o.globalCompositeOperation="source-over"});
+ [tgt,S.shut]=keep;
+ const sx=q(w/2-st)+18;for(let i=0;i<4;i++){const a=(t*.3+i/4)%1;o.globalAlpha=.5*(1-a);disc("#ffe3c8",sx+Math.sin(a*5+i)*4,B-62-a*30,2+q(a*4));o.globalAlpha=1}
+ for(let j=0;j<4;j++){const i=[1,5,6,7][j],span=w+60,a=(t*(9+j*2)+j*span/3.6)%span,dir=j%2?-1:1;man(o,i,q(dir>0?a-30:w+30-a),B+9+j,dir,!calm.matches,t,0)}
+ // the telephone line
+ const T=calm.matches?7:t0%11.5,n=Math.floor(t0/11.5);if(n!=ch.n)ch={n,l:rnd(rnd(RU))};
+ const stage=Math.min(3,Math.floor(T/2.1)),small=cw<900,xs=[.14,.38,.62,.86].map(a=>w*a),who=[0,4,2,3];
+ who.forEach((i,k)=>man(o,i,q(xs[k]),B+30,k>stage?-1:k==stage&&k<3?1:k==3?-1:1,k==stage&&T<8.4&&!calm.matches,t,k<=stage?ch.l[0]*.5:0));
+ const G=q(w*.5),F=(k,a,y,ww,hh)=>R(k,G+a,B+50+y,ww,hh);F("#0000002e",-8,-1,17,3);F("#fffaf0",-7,-10,12,6);F("#d9d0c4",-7,-5,12,1);for(const l of [-6,-3,1,3])F("#d9d0c4",l,-4,2,4);F("#fffaf0",4,-15,6,6);F("#8a6a4a",4,-18,2,3);F("#8a6a4a",7,-18,2,3);F("#2c1836",7,-13,1,1);F("#d9d0c4",8,-9,2,3);
+ hc.imageSmoothingEnabled=false;const d=z*rt;hc.drawImage(off,0,0,w*d,h*d);
+ if(T<10.6)for(let k=small?stage:0;k<=stage;k++)bubble(hc,ch.l[k+1],xs[k],B+2,d,rt,small?15:17,small?210:Math.min(230,cw/4-34),pw);
 }
 function size(){const w=$("stage").clientWidth;if(!w)return;cssW=w;sc=w<500?1.5:w<990?2:3;const nw=Math.round(w/sc);if(nw!=W){const k=nw/W;W=nw;if(S)for(const p of S.folk){p.x*=k;p.path.forEach(a=>a[0]*=k)}}
  off.width=W;off.height=H;const r=Math.min(3,Math.max(1,devicePixelRatio||1));cv.width=Math.round(w*r);cv.height=Math.round(w*r*H/W);cv.style.height=w*H/W+"px"}
@@ -368,9 +406,10 @@ const FX={
  goal(){run([784,988,1175],.09,.2,.05)},won(){run([523,523,523,698,880,784,880,1047],.15,.32,.06)},exile(){run([392,370,349,330],.3,.45,.06,"triangle");setTimeout(()=>play("goat"),1400)},time(){run([523,440,392,523],.2,.4,.05,"triangle")}};
 function play(k,a){if(muted||!ac||ac.state!="running")return;if(k=="chat"||k=="twist"){const n=performance.now();if(n-lastChat<450)return;lastChat=n}try{FX[k]?.(a)}catch(e){}}
 fx=play;
-function muteUI(){$("mute").textContent=muted?"Sound off":"Sound on";$("mute").setAttribute("aria-pressed",muted)}
+function muteUI(){$("hs").textContent=$("mute").textContent=muted?"Sound off":"Sound on";$("mute").setAttribute("aria-pressed",muted)}
 $("mute").onclick=()=>{muted=!muted;try{localStorage.setItem("tinytownmute",muted?"1":"0")}catch(e){}muteUI();if(!muted){wake();setTimeout(()=>play("goal"),60)}};muteUI();
 for(const e of["pointerup","keydown"])addEventListener(e,wake,true);
+$("hs").onclick=()=>$("mute").click();
 let hs=1;$("help").onclick=()=>{hs=sp;setSp(0);$("guide").showModal();$("gbody").scrollTop=0};$("gx").onclick=()=>$("guide").close();$("guide").onclose=()=>setSp(hs);
 function linesUI(){$("rt").textContent="What about "+SH[tgt].s+"?";$("lines").replaceChildren(...RU[tgt].map((l,i)=>{const b=document.createElement("button");b.id="line"+i;b.append(l[1]+" ");const s=document.createElement("small");s.textContent=l[0]>0?"(good news)":"(bad news)";b.append(s);b.setAttribute("aria-pressed",arm===l);b.onclick=()=>{arm=arm===l?null:l;linesUI();ask();show()};return b}))}
 function metersUI(){$("wh").innerHTML=[0,1,2].map(i=>`<b class="${i<S.whis?"on":""}"></b>`).join("");$("wh").setAttribute("aria-label",S.whis+"");$("sus").style.width=S.sus+"%";
@@ -421,10 +460,10 @@ function slim(s){if(s.folk.length>8){s.folk=s.folk.slice(0,8);s.res=Math.round(s
 function load(k){try{const s=JSON.parse(localStorage.getItem(k));return s&&s.v==1&&s.folk?.length>=8?slim(s):null}catch(e){return null}}
 function adopt(s){S=slim(s);S.eve=0;S.mode??="free";const m=Math.max(...S.folk.map(p=>p.x),1);if(m>W-8||m<W*.6)for(const p of S.folk){p.x=p.x/m*(W-12);p.path=[]}}
 function begin(){$("intro").close();S.eve=0;sel=null;arm=null;$("who").textContent="Tap a resident to see what they have heard and who they believe.";setSp(1);linesUI();allUI();ask()}
-function menu(){S.eve=1;const g=load("tinytown2");$("mCont").hidden=!g;$("mStory").className=g?"":"go";$("mStory").textContent=g?"Start over with 50 coins":"Start with 50 coins";
- if(g)$("mCont").textContent=`Continue day ${g.day} with ${Math.floor(g.me.coin)} coins`;
- $("mCont").onclick=()=>{adopt(g);begin()};$("mStory").onclick=()=>{fresh(1);begin();store()};
- const f=S.mode!="story"&&S.day>1?S:load("tinytown1");$("mFree").textContent=f?`Return to free play, day ${f.day}`:"Free play, just cause trouble";$("mNew").hidden=!f;
+function menu(){S.eve=1;const g=load("tinytown2");$("mCont").hidden=!g;$("mStory").className=g?"":"go";$("mStory").textContent=g?"Start over":"New game";
+ if(g)$("mCont").textContent=`Continue, day ${g.day}`;
+ $("mCont").onclick=()=>{adopt(g);begin()};$("mStory").onclick=()=>{fresh(1);begin();store();let k;try{k=localStorage.getItem("tinytownseen");localStorage.setItem("tinytownseen","1")}catch(e){}if(!k)$("help").click()};$("mHelp").onclick=()=>$("help").click();
+ const f=S.mode!="story"&&S.day>1?S:load("tinytown1");$("mFree").textContent=f?`Free play, day ${f.day}`:"Free play";$("mNew").hidden=!f;
  $("mFree").onclick=()=>{f?adopt(f):fresh();begin()};$("mNew").onclick=()=>{fresh();begin();store()};
  let b;try{b=JSON.parse(localStorage.getItem("tinytownbest"))}catch(e){}$("best").textContent=b?(b.won?`Best run: owned the town in ${b.d} days.`:`Best run: ${b.n} of 6 owned, ${b.v} coins.`):"";
  if(!$("intro").open)$("intro").showModal()}
@@ -438,7 +477,7 @@ function loop(ts){
  else if(S.over&&!S.eve)paper();
  if(S.toast){hint("Mischief managed: "+S.toast+".");play("goal");S.toast=0;goalsUI()}
  ui+=dt;if(ui>.4){ui=0;logUI();shopsUI();metersUI();if(sp)whoUI()}
- draw(ts/1000);requestAnimationFrame(loop)}
+ if($("intro").open)home(ts/1000);else draw(ts/1000);requestAnimationFrame(loop)}
 function boot(d){
  W=0;size();const s=d&&d.S,old=load("tinytown1");s?adopt(s):old?adopt(old):fresh();const ask1=!s||!s.mode||s.over||s.eve;
  $("shops").innerHTML=SH.map((s,i)=>`<button id="shop${i}"><span>${s.n}<small></small></span><svg aria-hidden="true"><polyline/></svg><span class="n"></span></button>`).join("");
@@ -454,6 +493,7 @@ cv.onclick=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W
  const i=SH.findIndex((s,i)=>Math.abs(bx(i)-x)<34&&y<(s.r?188:90)&&y>(s.r?125:10));if(i>=0)$("shop"+i).click()};
 for(const b of $("speed").children)b.onclick=()=>setSp(+b.dataset.s);
 $("own").onsubmit=e=>{e.preventDefault();const t=$("ownText").value.trim().replace(/[.!]+$/,"");if(!t)return $("ownText").focus();arm=[+$("ownTone").value,t,t+", twice",t+", and the mayor knows",t+", and the goat saw it all"];linesUI();ask();show()};
+$("menu").onclick=()=>$("reset").click();
 $("reset").onclick=()=>{if(!S.over)store();menu()};
 $("paper").addEventListener("cancel",()=>{});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,text:$("ownText").value,tone:$("ownTone").value}));
