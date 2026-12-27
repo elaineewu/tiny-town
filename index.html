@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Tiny town rumors</title>
-<meta name="description" content="Start with 50 coins and a gift for gossip. Whisper rumors, watch them mutate, and buy the whole town in 10 days.">
+<meta name="description" content="One rumor a day. Four residents will spread it, in one exact order. Find them in six nights, before the goat takes the blame.">
 <meta property="og:title" content="Tiny town rumors">
-<meta property="og:description" content="Whisper rumors, crash the bakery, blame the goat.">
+<meta property="og:description" content="A daily gossip puzzle. Find the four who spread today's rumor, or blame the goat.">
 <link rel="icon" href="icon.svg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Pixelify+Sans:wght@500;700&family=Old+Standard+TT:wght@400;700&family=UnifrakturCook:wght@700&display=swap">
@@ -104,13 +104,13 @@ h1{font-size:clamp(32px,5vw,44px);margin-right:auto}
 #home .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%}
 #home button{min-height:52px;padding:8px 22px;font-size:18px;background:#fffdf6;color:#2b1740;border:3px solid #2b1740;box-shadow:0 5px 0 #2b1740}
 #home button:hover{background:#ffe9a6}#home button:active{transform:translateY(4px);box-shadow:0 1px 0 #2b1740}#home button.go{background:#d3223a;color:#fff}#home button.go:hover{background:#b81a30}
-#home button[hidden]{display:none}#home button:focus-visible{outline-color:#ffd04f}
+#home #mDaily{font-size:22px;min-height:62px;padding:8px 34px}#home #mode{font-size:16px;margin-top:4px}#home .two button{min-height:46px;font-size:16px;padding:6px 16px}#home button[hidden]{display:none}#home button:focus-visible{outline-color:#ffd04f}
 #best:empty{display:none}#home #best{font-size:16px;color:#ffd04f}
 #hs{position:fixed;top:14px;right:14px;z-index:1;background:#2b1740;color:#fff4d6;border-color:#fff4d6}
-@media(max-width:560px){#home .row{display:grid;max-width:320px}}
+@media(max-width:560px){#home .row{display:grid;max-width:340px}#home .two{grid-template-columns:1fr 1fr}#home .two button{padding:6px 8px}}
 </style>
-<dialog id="intro" aria-labelledby="it"><canvas id="hv" aria-hidden="true"></canvas><div id="home"><h2 id="it">Tiny town rumors</h2><p>You have 50 coins, a gift for gossip, and 10 days to buy everything.</p>
-<div class="row"><button class="go" id="mCont" hidden autofocus>Continue</button><button class="go" id="mStory">New game</button><button id="mFree">Free play</button><button id="mNew" hidden>New free play</button><button id="mHelp">How to play</button></div><p id="best"></p></div><button id="hs">Sound on</button></dialog>
+<dialog id="intro" aria-labelledby="it"><canvas id="hv" aria-hidden="true"></canvas><div id="home"><h2 id="it">Tiny town rumors</h2><p>One rumor a day. Find the four who will spread it before the town finds you.</p>
+<div class="row"><button class="go" id="mDaily" autofocus>Play today's rumor</button></div><p id="mode">Or take your time:</p><div class="row two"><button id="mCont" hidden>Continue</button><button id="mStory">Own the town</button><button id="mFree">Free play</button><button id="mNew" hidden>New free play</button><button id="mHelp">How to play</button></div><p id="best"></p></div><button id="hs">Sound on</button></dialog>
 <style>
 #guide{border:4px solid #2b1740;border-radius:6px;padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink)}#guide::backdrop{background:#1a0c2bb3}
 #guide[open]{display:flex;flex-direction:column}#gbody{overflow-y:auto;padding:clamp(18px,4vw,30px)}#guide h2{font-size:clamp(30px,7vw,42px)}#guide h3{font:700 21px/1.1 "Pixelify Sans",Figtree,sans-serif;margin:20px 0 4px}#guide ol,#guide ul{margin:4px 0;padding-left:22px}#guide li{margin-bottom:4px}
@@ -128,6 +128,34 @@ h1{font-size:clamp(32px,5vw,44px);margin-right:auto}
 #sure{border:4px solid #2b1740;border-radius:6px;padding:clamp(18px,4vw,28px);width:min(420px,calc(100vw - 24px));background:var(--card);color:var(--ink)}#sure::backdrop{background:#1a0c2bb3}#sure h2{font-size:32px;margin-bottom:8px}
 #sure div{display:grid;gap:8px;margin-top:18px}#yes{background:var(--hot);color:light-dark(#fff,#2b1740)}
 </style>
+<style>
+#daily{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--bg);color:var(--ink);overflow:hidden auto}
+#dwrap{max-width:1080px;margin:auto;padding:10px max(12px,2vw) 32px}
+.dh{display:flex;align-items:center;gap:10px;margin-bottom:10px}.dh h2{flex:1;text-align:center;font-size:clamp(24px,5vw,36px)}
+#dcols{display:grid;gap:10px 24px}#dv{width:100%;height:200px;display:block;border:4px solid var(--line);border-radius:6px 6px 0 0;border-bottom:0}
+#djob{background:var(--ink);color:var(--bg);padding:10px 14px 12px;border-radius:0 0 6px 6px}#djob b{font:700 21px/1.15 "Pixelify Sans",Figtree,sans-serif;display:flex;justify-content:space-between;gap:12px}#djob b span:last-child{flex:none}#djob p{font-size:16px;margin-top:4px}
+#dgrid{display:grid;gap:5px}#dgrid div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.slot{height:42px;display:flex;align-items:center;justify-content:center;gap:5px;border:2px solid var(--line);border-radius:4px;background:var(--card);font-weight:800;font-size:15px;padding:0 4px;min-height:0}
+#dgrid .old .slot{border-color:transparent}#dgrid .wait .slot{opacity:.45}.slot.g,.key.g{background:#1f7a52!important;color:#fff!important}.slot.y,.key.y{background:#ffcf4a!important;color:#2b1740!important;border-color:#2b1740!important}.slot.x,.key.x{background:#6b5f78!important;color:#fff!important}
+.slot i{font-style:normal;font-size:14px}.pop{animation:pop .28s}@keyframes pop{50%{transform:scale(1.09)}}
+#dkeys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:12px}.key{padding:3px 2px;font-size:15px;line-height:1.1;display:flex;align-items:center;justify-content:center;gap:4px;min-height:54px}.key canvas{width:24px;height:36px;image-rendering:pixelated;flex:none}.key.x{opacity:.55}
+#dact{display:grid;grid-template-columns:1fr 2fr;gap:5px;margin-top:8px}#dact button{min-height:50px}#dgo,#dshare{background:var(--hot);color:light-dark(#fff,#2b1740)}#dmsg{min-height:24px;text-align:center;font-weight:600;font-size:15px;margin-top:6px}
+#dstory{list-style:none;margin:0;padding:0;background:var(--card);border:2px solid var(--line);border-radius:4px}#dstory li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;padding:8px 14px;border-bottom:1px solid light-dark(#2b174033,#fff0cc33)}#dstory li:last-child{border:0}#dstory b{color:var(--hot)}#dstory .un{opacity:.6}
+#dres{margin-top:14px;background:#f3f0e8;color:#1b1a18;padding:18px;box-shadow:6px 6px 0 #0004;font:17px/1.4 "Old Standard TT",Georgia,serif;text-align:center}#dres .mast{font:700 34px/1 UnifrakturCook,Georgia,serif;border-bottom:2px solid;padding-bottom:8px;margin-bottom:10px}#dres h3{font:700 clamp(25px,5vw,32px)/1.08 "Old Standard TT",Georgia,serif;margin:0 0 8px}
+#dstats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;border-block:1px solid;margin:14px 0;padding:10px 0;font:14px/1.2 Figtree,sans-serif}#dstats b{display:block;font-size:26px;font-weight:800}
+.dist{display:grid;gap:3px;font:600 14px/1 Figtree,sans-serif;margin-bottom:14px}.dist div{display:grid;grid-template-columns:16px minmax(0,1fr);align-items:center;gap:6px;text-align:left}.dist i{font-style:normal;background:#1b1a18;color:#fff;padding:4px 6px;text-align:right;min-width:22px;width:var(--w)}.dist .me i{background:#1f7a52}
+#dshare{width:100%;font-family:Figtree,sans-serif;font-size:18px;min-height:52px;border-color:#1b1a18;background:#c51f36;color:#fff}#dnext{font-size:16px;margin-top:10px}#dcopy{width:100%;height:130px;margin-top:8px;font-size:16px}
+#dhelp{border:4px solid #2b1740;border-radius:6px;padding:clamp(18px,4vw,28px);width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink)}#dhelp::backdrop{background:#1a0c2bb3}#dhelp h2{font-size:32px;margin-bottom:8px}#dhelp p{margin:8px 0}#dhelp .ex{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px 12px;align-items:center;margin:14px 0}#dhelp .slot{border-color:transparent}#dhelp button{width:100%;margin-top:8px}#dplay{background:var(--hot);color:light-dark(#fff,#2b1740)}
+@media(max-width:560px){#dv{height:144px}.slot{height:36px}.key{min-height:46px}#dkeys{margin-top:8px}#dact button{min-height:46px}#djob{padding:8px 12px}#djob b{font-size:19px}#dwrap{padding-top:8px}.dh{margin-bottom:6px}}
+@media(min-width:860px){#dcols{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start}#dB{grid-column:2;grid-row:1/3}.slot{height:48px;font-size:16px}}
+</style>
+<dialog id="daily" aria-labelledby="dt"><div id="dwrap"><div class="dh"><button id="dback">Menu</button><h2 id="dt">Daily rumor</h2><button id="dq">Help</button></div>
+<div id="dcols"><section><canvas id="dv" aria-hidden="true"></canvas><div id="djob"><b><span id="dgoal"></span><span id="dprice"></span></b><p id="dclue"></p></div></section>
+<section id="dB"><div id="dgrid"></div><div id="dplayer"><div id="dkeys"></div><div id="dact"><button id="ddel">Undo</button><button id="dgo">Whisper it</button></div></div><p id="dmsg" aria-live="polite"></p><div id="dres" hidden></div></section>
+<section><h2 style="margin:4px 0 8px">How the story grows</h2><ol id="dstory"></ol></section></div></div></dialog>
+<dialog id="dhelp" aria-labelledby="dhh"><h2 id="dhh">The daily rumor</h2><p>Every day there is one new rumor, the same for everyone. Four of the eight residents will carry it, in one exact order.</p><p>Pick four people and whisper. You have six nights to get it right before the town gets suspicious.</p>
+<div class="ex"><span class="slot g">Dot <i>✓</i></span><span>Right person, right place. The story grows.</span><span class="slot y">Pru <i>↔</i></span><span>Part of the chain, but in another place.</span><span class="slot x">Otis <i>✕</i></span><span>Not involved today.</span></div>
+<p>There is one overheard clue each day. Both gossips, worriers and dreamers come in pairs: Mabel and Dot gossip, Pru and Inga worry, Walt and Bram dream.</p><button id="dplay">Got it</button><button id="dlong">Rules for Own the town</button></dialog>
 <dialog id="sure" aria-labelledby="sh"><h2 id="sh">Start over?</h2><p id="st"></p><div><button id="no" autofocus>Keep my game</button><button id="yes">Start over</button></div></dialog>
 <dialog id="paper" aria-label="The evening newspaper"><div class="mast">The Tiny Times</div><div class="date"><span id="pd"></span><span id="pw"></span></div><h2 id="ph"></h2><p id="pb"></p><div class="cols" id="pc"></div><button id="next">Wake up tomorrow</button></dialog>
 <script>
@@ -265,6 +293,20 @@ function morning(){
  if(Math.random()<.6){const t=Math.random()*6|0;if(!S.shut[t]){const r=start(t,rnd(RU[t])),p=rnd(S.folk);r.you=0;r.reach=1;p.k[r.id]={s:0,b:1}}}
 }
 /*END*/
+/*DAY*/
+const NIGHTS=6,EPOCH=Date.UTC(2026,11,27);
+function dayNo(d=new Date()){return Math.max(1,Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-EPOCH)/864e5)+1)}
+function rng(a){a=Math.imul(a^0x9e3779b9,0x85ebca6b)>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function mix(a,f){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(f()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function puzzle(n){
+ const all=RU.flatMap((l,t)=>l.map(x=>[t,x])),block=Math.floor((n-1)/all.length),[t,l]=mix(all,rng(5000+block))[(n-1)%all.length],f=rng(n);for(let i=0;i<5;i++)f();
+ const c=mix([0,1,2,3,4,5,6,7],f).slice(0,4),out=[0,1,2,3,4,5,6,7].filter(i=>!c.includes(i)),N=i=>FOLK[i][0],k=Math.floor(f()*3);let clue;
+ if(k==0)clue=`${N(out[Math.floor(f()*4)])} has nothing to do with it.`;
+ else if(k==1){const a=Math.floor(f()*3),b=a+1+Math.floor(f()*(3-a));clue=`${N(c[a])} will hear it before ${N(c[b])} does.`}
+ else{const [w,p]=[["gossips",[0,4]],["worriers",[2,6]],["dreamers",[3,7]]][Math.floor(f()*3)],q=p.filter(i=>c.includes(i)).length;clue=q==2?`Both ${w} are in on it.`:q?`Only one of the two ${w} is in on it.`:`Neither of the ${w} is in on it.`}
+ return{n,t,l,c,clue}}
+const mark=(g,c)=>g.map((x,i)=>x==c[i]?"g":c.includes(x)?"y":"x").join("");
+/*YAD*/
 const $=i=>document.getElementById(i),cv=$("view"),c=cv.getContext("2d"),off=document.createElement("canvas"),o=off.getContext("2d");
 let sp=1,tgt=2,arm=null,sel=null,sc=2,cssW=700,flash=0;
 const R=(k,x,y,w,h)=>{o.fillStyle=k;o.fillRect(Math.round(x),Math.round(y),w,h)};
@@ -465,12 +507,81 @@ function slim(s){if(s.folk.length>8){s.folk=s.folk.slice(0,8);s.res=Math.round(s
 function load(k){try{const s=JSON.parse(localStorage.getItem(k));return s&&s.v==1&&s.folk?.length>=8?slim(s):null}catch(e){return null}}
 function adopt(s){S=slim(s);S.eve=0;S.mode??="free";const m=Math.max(...S.folk.map(p=>p.x),1);if(m>W-8||m<W*.6)for(const p of S.folk){p.x=p.x/m*(W-12);p.path=[]}}
 function begin(){$("intro").close();S.eve=0;sel=null;arm=null;$("who").textContent="Tap a resident to see what they have heard and who they believe.";setSp(1);linesUI();allUI();ask()}
+let D=null,cur=[],act=null;
+const RANK=["Suspiciously lucky","Criminal mastermind","Master gossip","Town whisperer","Loose lips","Nearly caught"];
+function dload(){let o;try{o=JSON.parse(localStorage.getItem("tinytowndaily"))}catch(e){}return o&&o.st?o:{n:0,g:[],st:{p:0,w:0,s:0,m:0,d:[0,0,0,0,0,0],lw:0}}}
+let DS=dload();
+const dsave=()=>{try{localStorage.setItem("tinytowndaily",JSON.stringify(DS))}catch(e){}};
+const won=()=>DS.g.some(g=>mark(g,D.c)=="gggg"),over=()=>won()||DS.g.length>=NIGHTS;
+function today(){const n=dayNo();if(!D||D.n!=n)D=puzzle(n);if(DS.n!=n){DS.n=n;DS.g=[];cur=[]}}
+function dailyLabel(){DS=dload();today();return over()?"See today's result":DS.g.length?"Finish today's rumor":"Play today's rumor"}
+function openDaily(){today();cur=[];act=null;$("daily").showModal();$("daily").scrollTop=0;dui();let k;try{k=localStorage.getItem("tinytowndailyseen");localStorage.setItem("tinytowndailyseen","1")}catch(e){}if(!k)$("dhelp").showModal()}
+const found=()=>[0,1,2,3].map(i=>DS.g.slice(0,act?act.row:99).some(g=>g[i]==D.c[i])||!!act&&act.k>i&&DS.g[act.row][i]==D.c[i]);
+function face(cx,i){cx.clearRect(0,0,24,36);man(cx,i,12,32,1,0,0,0)}
+function dui(){
+ const b=D.l[0]<0,sh=SH[D.t].s,bank=D.t==BANK,fin=over()&&!act,F=found(),n=F.filter(Boolean).length,W1=won()&&!act;
+ $("dt").textContent="Daily rumor #"+D.n;
+ $("dgoal").textContent=bank?(b?"Start a run on the bank":"Make everyone love the bank"):b?`Put ${sh} out of business`:`Send ${sh} soaring`;
+ $("dprice").textContent=bank?(W1&&b?"Empty":(b?320-60*n:320+80*n)+(W1?200:0)+" coins"):W1&&b?"Closed":(b?20-4*n:20+6*n)+(W1?10:0)+" coins";
+ $("dclue").textContent="Overheard: "+D.clue;
+ $("dgrid").innerHTML=Array.from({length:fin?DS.g.length:NIGHTS},(_,r)=>{const g=DS.g[r],m=g&&mark(g,D.c),live=!g&&r==DS.g.length&&!fin&&!act;
+  return `<div class="${g?"old":live?"":"wait"}" role="group" aria-label="Night ${r+1}">`+[0,1,2,3].map(i=>{const show=g&&(!act||r<act.row||i<act.k),x=g?g[i]:live?cur[i]:null,k=show?m[i]:"";
+   return `<${live&&x!=null?`button data-i="${i}"`:"span"} class="slot ${k}${act&&r==act.row&&i==act.k-1?" pop":""}">${x!=null?FOLK[x][0]:""}${k?` <i>${{g:"✓",y:"↔",x:"✕"}[k]}</i>`:""}</${live&&x!=null?"button":"span"}>`}).join("")+"</div>"}).join("");
+ $("dgrid").querySelectorAll("button").forEach(e=>e.onclick=()=>{cur.splice(+e.dataset.i,1);dui()});
+ const best={};DS.g.forEach((g,r)=>{const m=mark(g,D.c);g.forEach((x,i)=>{if(act&&(r>act.row||r==act.row&&i>=act.k))return;const o="xyg";if(best[x]==null||o.indexOf(m[i])>o.indexOf(best[x]))best[x]=m[i]})});
+ if(!$("dkeys").children.length){$("dkeys").innerHTML=FOLK.map((f,i)=>`<button class="key"><canvas width="24" height="36"></canvas>${f[0]}</button>`).join("");[...$("dkeys").children].forEach((e,i)=>{face(e.firstChild.getContext("2d"),i);e.onclick=()=>pick(i)})}
+ [...$("dkeys").children].forEach((e,i)=>{e.className="key "+(best[i]||"");e.disabled=cur.includes(i)});
+ $("ddel").disabled=!cur.length||!!act;$("dgo").disabled=cur.length<4||!!act;$("dgo").textContent=cur.length<4?`Pick ${4-cur.length} more`:"Whisper it";
+ $("dplayer").hidden=fin;
+ $("dstory").replaceChildren(...[0,1,2,3].map(i=>{const li=document.createElement("li"),a=document.createElement("b"),t=document.createElement("span"),k=F[i]||fin;a.textContent=k?FOLK[D.c[i]][0]:["First","Second","Third","Fourth"][i];t.textContent=k||i==0?`"${D.l[i+1]}"`:"Nobody has let this slip yet";if(!k&&i)t.className="un";li.append(a,t);return li}));
+ result(fin)}
+function pick(i){if(act||over()||cur.includes(i)||cur.length>3)return;cur.push(i);$("dmsg").textContent="";wake();if(!muted&&ac)babble(i,2);dui()}
+function guess(){
+ if(cur.length<4||act||over())return;today();if(DS.g.some(g=>g.join()==cur.join())){$("dmsg").textContent="You already tried that exact line.";return}
+ DS.g.push(cur);cur=[];const w=won(),done=over(),st=DS.st;
+ if(done){st.p++;if(w){st.w++;st.s=st.lw==D.n-1?st.s+1:1;st.lw=D.n;st.m=Math.max(st.m,st.s);st.d[DS.g.length-1]++}else st.s=0}dsave();
+ act={row:DS.g.length-1,k:0,at:performance.now()};play("whisper");dui();
+ const next=()=>{if(!act)return;act.k++;const i=act.k-1;if(i<4){act.at=performance.now();const m=mark(DS.g[act.row],D.c)[i];try{if(!muted&&ac)m=="g"?(babble(DS.g[act.row][i],3),tone(520+i*130,.22,.18,.05,"triangle")):m=="y"?babble(DS.g[act.row][i],2):tone(170,0,.12,.05)}catch(e){}dui();setTimeout(next,calm.matches?150:850);return}
+  act=null;dui();if(w)play("won");else if(done){play("goat");setTimeout(()=>play("time"),500)}
+  else{const m=mark(DS.g.at(-1),D.c),g=[...m].filter(x=>x=="g").length,l=NIGHTS-DS.g.length;$("dmsg").textContent=(g?`${g} in place. `:"")+(l==1?"One night left. The goat looks nervous.":l+" nights left.")}
+  if(done)setTimeout(()=>$("dres").scrollIntoView({block:"nearest",behavior:"smooth"}),500)};
+ setTimeout(next,calm.matches?50:450)}
+function shareText(){const w=won();return `Tiny Town Rumors #${D.n} ${w?DS.g.length:"X"}/6\n${w?RANK[DS.g.length-1]:"The goat took the blame"}\n\n${DS.g.map(g=>[...mark(g,D.c)].map(x=>({g:"🟩",y:"🟨",x:"⬜"})[x]).join("")).join("\n")}\n\n${/^http/.test(location.origin)?location.origin:"https://tiny-town-pi.vercel.app"}`}
+function result(fin){
+ const R0=$("dres");R0.hidden=!fin;if(!fin){R0.replaceChildren();return}if(R0.dataset.n==D.n&&R0.children.length)return;R0.dataset.n=D.n;$("dmsg").textContent="";
+ const w=won(),st=DS.st,N=D.c.map(i=>FOLK[i][0]),mk=(t,x,id)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(id)e.id=id;return e};
+ const m=mk("div","The Tiny Times");m.className="mast";const chain=`${N[0]}, ${N[1]}, ${N[2]} and ${N[3]}`,sh=SH[D.t].s;
+ const end=D.t==BANK?(D.l[0]<0?"By morning the vault was empty.":"By morning people were hugging the building."):D.l[0]<0?`By morning ${sh} had closed.`:`By morning shares in ${sh} had doubled.`;
+ const box=mk("div",null,"dstats");box.innerHTML=[[st.p,"played"],[Math.round(st.p?st.w/st.p*100:0)+"%","solved"],[st.s,"streak"],[st.m,"best streak"]].map(a=>`<span><b>${a[0]}</b>${a[1]}</span>`).join("");
+ const di=mk("div");di.className="dist";const mx=Math.max(1,...st.d);di.innerHTML=st.d.map((v,i)=>`<div class="${w&&i==DS.g.length-1?"me":""}">${i+1}<i style="--w:${v/mx*100}%">${v}</i></div>`).join("");
+ const b=mk("button","Share result","dshare");b.onclick=async()=>{const t=shareText();try{if(navigator.share&&matchMedia("(pointer:coarse)").matches){await navigator.share({text:t});return}await navigator.clipboard.writeText(t);b.textContent="Copied. Go tell someone."}catch(e){if(e.name=="AbortError")return;if(!$("dcopy")){const a=mk("textarea",t,"dcopy");a.readOnly=true;b.after(a);a.select()}}};
+ R0.replaceChildren(m,mk("h3",w?D.l[4].toUpperCase():"GOAT BLAMED FOR RUMOR"),mk("p",w?`It began as "${D.l[1]}." Then it passed through ${chain}, who each improved it. ${end}`:`Six nights of whispering, and the town wanted a culprit. The goat could not account for its movements. The rumor was meant for ${chain}.`),mk("p",w?RANK[DS.g.length-1]+`, solved in ${DS.g.length}.`:""),box,di,b,mk("p","","dnext"));tick()}
+function tick(){const e=$("dnext");if(!e)return;const d=new Date(),x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d,h=x/36e5|0,p=v=>String(v).padStart(2,"0");e.textContent=dayNo()!=D.n?"A new rumor is ready. Go back to the menu to play it.":`Next rumor in ${h}:${p(x/6e4%60|0)}:${p(x/1e3%60|0)}`}
+setInterval(()=>{if($("daily").open)tick()},1000);
+$("ddel").onclick=()=>{cur.pop();dui()};$("dgo").onclick=guess;$("dback").onclick=()=>$("daily").close();$("daily").addEventListener("close",()=>{act=null;menu()});$("dq").onclick=()=>$("dhelp").showModal();
+$("dplay").onclick=()=>$("dhelp").close();$("dlong").onclick=()=>{$("dhelp").close();$("help").click()};
+addEventListener("keydown",e=>{if(!$("daily").open||$("dhelp").open||$("guide").open||e.metaKey||e.ctrlKey||e.altKey||act)return;if(e.key=="Backspace"){cur.pop();dui();return}if(e.key=="Enter"&&cur.length==4&&!(e.target.matches&&e.target.matches("#dback,#dq,#ddel"))){e.preventDefault();guess();return}const i=FOLK.findIndex(f=>f[0][0].toLowerCase()==e.key.toLowerCase());if(i>=0&&e.key.length==1)pick(i)});
+function dscene(t0){
+ const el=$("dv"),cw=el.clientWidth,z=2,rt=Math.min(2,devicePixelRatio||1),w=Math.ceil(cw/z),ch2=el.clientHeight,h=ch2/z,B=h-34,q=Math.round,t=calm.matches?3:t0,k2=el.getContext("2d");if(!cw)return;
+ if(off.width!=w||off.height!=h){off.width=w;off.height=h}const pw=q(cw*rt),ph=q(ch2*rt);if(el.width!=pw||el.height!=ph){el.width=pw;el.height=ph}
+ const f=Math.min(1,DS.g.length/NIGHTS),g=o.createLinearGradient(0,0,0,B);g.addColorStop(0,"#5a2a63");g.addColorStop(.6,"#d9575a");g.addColorStop(1,"#ffc37a");o.fillStyle=g;o.fillRect(0,0,w,h);
+ for(let x=0;x<w;x++)R("#8f4070",x,B-22-q(Math.sin(x/33)*7),1,40);R("#55703f",0,B-6,w,h);R("#d3a274",0,B,w,h);for(let i=0;i<50;i++)R(i%3?"#c4925f":"#e6bd8c",(i*73)%w,B+3+(i*37)%30,5,2);
+ const keep=[tgt,S.shut],W1=won()&&!act;tgt=-1;S.shut=SH.map((_,i)=>i==D.t&&W1&&D.l[0]<0?1:0);
+ const row=[D.t,...[0,1,2,3,4,5].filter(i=>i!=D.t)],at=[0,-1,1,-2,2,3];for(let k=-4;k<=4;k++)tree(w/2+(k+.5)*84,B+1,k%2);
+ row.forEach((i,k)=>{o.save();o.translate(q(w/2+at[k]*84)-q(bx(i)),B-(i<3?90:188));shop(i,true);o.restore()});[tgt,S.shut]=keep;
+ const line=act?DS.g[act.row]:cur.length?cur:DS.g.at(-1)||[],xs=[.13,.38,.63,.88].map(a=>w*a),m=line.length==4&&!cur.length?mark(line,D.c):"";
+ line.forEach((i,k)=>man(o,i,q(xs[k]),B+24,1,act?act.k-1==k:0,t,m[k]=="g"&&(!act||act.k>k)?.5:m[k]=="x"&&(!act||act.k>k)?-.5:0));
+ const gx=q(w/2+Math.sin(t*.12)*w*.3),F=(k,a,y,ww,hh)=>R(k,gx+a,h-4+y,ww,hh);F("#fffaf0",-7,-10,12,6);F("#d9d0c4",-7,-5,12,1);for(const l of [-6,-3,1,3])F("#d9d0c4",l,-4,2,4);F("#fffaf0",4,-15,6,6);F("#8a6a4a",4,-18,2,3);F("#8a6a4a",7,-18,2,3);F("#2c1836",7,-13,1,1);
+ if(f>.4){o.fillStyle=`rgba(43,23,84,${(f-.4)*.5})`;o.fillRect(0,0,w,h)}
+ k2.imageSmoothingEnabled=false;const d=z*rt;k2.drawImage(off,0,0,w*d,h*d);
+ if(act&&act.k>0){const k=act.k-1;bubble(k2,m[k]=="g"?D.l[k+1]:m[k]=="y"?"I come in somewhere else.":"Never heard of it.",xs[k],B-4,d,rt,14,190,pw)}
+ else if(!act&&!line.length)bubble(k2,D.l[1],w/2,B-4,d,rt,14,220,pw)}
 function sure(g,then){if(!g)return then();
  $("st").textContent=g.me?`You are on day ${g.day} with ${Math.floor(g.me.coin)} coins and ${SH.filter((_,i)=>i==BANK?g.me.bank:g.me.sh[i]>=NEED).length} of 6 owned. This run will be erased.`:`Your free-play town is on day ${g.day}. It will be erased.`;
  $("no").onclick=()=>$("sure").close();$("yes").onclick=()=>{$("sure").close();then()};$("sure").showModal()}
-function menu(){S.eve=1;const g=load("tinytown2");$("mCont").hidden=!g;$("mStory").className=g?"":"go";$("mStory").textContent=g?"Start over":"New game";
- if(g)$("mCont").textContent=`Continue, day ${g.day}`;
- $("mCont").onclick=()=>{adopt(g);begin()};$("mStory").onclick=()=>sure(g,()=>{fresh(1);begin();store();let k;try{k=localStorage.getItem("tinytownseen");localStorage.setItem("tinytownseen","1")}catch(e){}if(!k)$("help").click()});$("mHelp").onclick=()=>$("help").click();
+function menu(){S.eve=1;const g=load("tinytown2");$("mCont").hidden=!g;$("mStory").textContent=g?"Start over":"Own the town";
+ if(g)$("mCont").textContent=`Own the town, day ${g.day}`;
+ $("mCont").onclick=()=>{adopt(g);begin()};$("mStory").onclick=()=>sure(g,()=>{fresh(1);begin();store();let k;try{k=localStorage.getItem("tinytownseen");localStorage.setItem("tinytownseen","1")}catch(e){}if(!k)$("help").click()});$("mHelp").onclick=()=>$("dhelp").showModal();$("mDaily").textContent=dailyLabel();$("mDaily").onclick=openDaily;
  const f=S.mode!="story"&&S.day>1?S:load("tinytown1");$("mFree").textContent=f?`Free play, day ${f.day}`:"Free play";$("mNew").hidden=!f;
  $("mFree").onclick=()=>{f?adopt(f):fresh();begin()};$("mNew").onclick=()=>sure(f,()=>{fresh();begin();store()});
  let b;try{b=JSON.parse(localStorage.getItem("tinytownbest"))}catch(e){}$("best").textContent=b?(b.won?`Best run: owned the town in ${b.d} days.`:`Best run: ${b.n} of 6 owned, ${b.v} coins.`):"";
@@ -485,7 +596,7 @@ function loop(ts){
  else if(S.over&&!S.eve)paper();
  if(S.toast){hint("Mischief managed: "+S.toast+".");play("goal");S.toast=0;goalsUI()}
  ui+=dt;if(ui>.4){ui=0;logUI();shopsUI();metersUI();if(sp)whoUI()}
- if($("intro").open)home(ts/1000);else draw(ts/1000);requestAnimationFrame(loop)}
+ if($("daily").open)dscene(ts/1000);else if($("intro").open)home(ts/1000);else draw(ts/1000);requestAnimationFrame(loop)}
 function boot(d){
  W=0;size();const s=d&&d.S,old=load("tinytown1");s?adopt(s):old?adopt(old):fresh();const ask1=!s||!s.mode||s.over||s.eve;
  $("shops").innerHTML=SH.map((s,i)=>`<button id="shop${i}"><span>${s.n}<small></small></span><svg aria-hidden="true"><polyline/></svg><span class="n"></span></button>`).join("");
