@@ -4,6 +4,6 @@ A pixel-art game about gossip and markets. Start with 50 coins, whisper rumors t
 
 No build step: open `index.html` in a browser, or host the folder on any static host.
 
-The daily word game that used to live here is now Yesn't: https://yesntgame.vercel.app
+The daily word game that used to live here is now Yesn't: https://yesnt.org
 
 Visits are counted with Vercel Web Analytics. Open the site with `?me` to leave a browser out.
