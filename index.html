@@ -687,4 +687,9 @@ $("paper").addEventListener("cancel",()=>{});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,text:$("ownText").value,tone:$("ownTone").value}));
 hot?.ready?hot.ready(boot):boot(hot?.data??{});
 }
-</script></body></html>
+</script><script>
+// Visit counter (Vercel Web Analytics). Open the site once with ?me to leave this browser out, or ?notme to count it again.
+{const q=location.search;let me;try{if(/[?&]me\b/.test(q))localStorage.setItem("tinytownme","1");if(/[?&]notme\b/.test(q))localStorage.removeItem("tinytownme");me=localStorage.getItem("tinytownme")}catch(e){}
+if(location.protocol=="https:"&&!me){window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};const c=document.createElement("script");c.defer=true;c.src="/_vercel/insights/script.js";document.body.append(c)}}
+</script>
+</body></html>
