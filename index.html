@@ -579,7 +579,7 @@ function shareText(){const m=DS.of.map(x=>x=="?"?"\u{1F4A1}":D.f(x)?"\u{1F7E2}":
 function result(fin){
  const R0=$("dres");R0.hidden=!fin;if(!fin||R0.children.length)return;$("dmsg").textContent="";
  const st=DS.st,k=kn(),n=DS.of.length,mk=(t,x,id)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(id)e.id=id;return e},m=mk("div","The Tiny Times"),ok=DS.fin==1,rk=mk("p",ok?(n<3?"Are you two related?":n<6?"Nicely done.":n<9?`${k} is impressed, quietly.`:"That was close."):`${k} kept the secret, so the goat took the blame.`);m.className="mast";rk.className="rank";
- const td=mk("div",null,"dtoday"),pl=(v,w)=>`<span><b>${v}</b>${v==1?w:w+"s"}</span>`;td.innerHTML=pl(used(),"word")+pl(nh(),"hint")+pl(DS.xi,"guess").replace("guesss","guesses");
+ const td=mk("div",null,"dtoday"),pl=(v,w)=>`<span><b>${v}</b>${v==1?w:w+"s"}</span>`;td.innerHTML=pl(used(),"word")+pl(nh(),"hint")+pl(DS.xi,"try").replace("trys","tries");
  const box=mk("div",null,"dstats");box.innerHTML=[[st.p,"played"],[Math.round(st.p?st.w/st.p*100:0)+"%","cracked"],[st.s,"streak"],[st.m,"best streak"]].map(a=>`<span><b>${a[0]}</b>${a[1]}</span>`).join("");
  const b=mk("button","Share result","dshare");b.onclick=async()=>{const t=shareText();try{if(navigator.share&&matchMedia("(pointer:coarse)").matches){await navigator.share({text:t});return}await navigator.clipboard.writeText(t);b.textContent="Copied. Go tell someone."}catch(e){if(e.name=="AbortError")return;if(!$("dcopy")){const a=mk("textarea",t,"dcopy");a.readOnly=true;b.after(a);a.select()}}};
  const eg=[...D.pr.map(p=>p[0]),...D.ex.flat().filter(D.f)].slice(1,5).map(x=>x.toUpperCase()).join(", ");
